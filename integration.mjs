@@ -15,6 +15,8 @@ for(const lang of ['te','ta','en']){
 }
 global.fetch=async(url,opt)=>{
  assert.equal(opt.body.get('file').size,256)
+ assert.equal(opt.body.get('language_code'),'en-IN')
+ assert.equal(opt.body.get('mode'),'transcribe')
  return Response.json({transcript:'வணக்கம்'})
 }
 assert.equal((await (await post('listen',new Blob([new Uint8Array(256)],{type:'audio/webm'}))).json()).text,'வணக்கம்')

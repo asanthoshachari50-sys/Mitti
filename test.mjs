@@ -116,3 +116,33 @@ assert.equal(elements.english.textContent,'Good morning!')
 tick(6300)
 assert.ok(stopped&&!interval&&!run('active'))
 console.log('Hands-free retry, long response, automatic advance and idle mic release passed')
+// Every lesson answer must win over homonymous commands.
+for(let d=0;d<49;d++)for(let c=0;c<4;c++){
+ const key=d+'-'+c
+ assert.equal(run("compareReply('"+key+"',card('"+key+"')).kind"),'match',key)
+ if(c<2)assert.ok(run('cues['+d+']['+c+']'))
+}
+assert.equal(run("compareReply('0-2','good evening').focus"),'morning')
+assert.equal(run("compareReply('0-2','good').focus"),'morning')
+assert.equal(run("compareReply('0-0','HELLO!').kind"),'match')
+assert.equal(run("compareReply('0-0','...').kind"),'empty')
+assert.equal(run("compareReply('2-3','My name is Priya').kind"),'match')
+assert.equal(run("compareReply('0-0','pause').kind"),'pause')
+run("cloud=true;checkVoice=true;lang='te';state={d:0,c:0,done:[]};active=true;window.last=[];say=(lines,done)=>{window.last=lines;done?.()};listen=()=>{};api=async()=>({text:'Yellow'})")
+for(let attempts=0;attempts<3;attempts++){
+ await run("respond(turn,false,{})")
+ assert.equal(run('current()'),'0-0')
+ assert.equal(run("window.last.some(x=>x[1].includes('నమస్కారం'))"),true)
+ assert.equal(run("window.last.some(x=>x[1]==='Hello')"),true)
+ assert.equal(run('slow'),true)
+ assert.ok(elements.feedback.textContent.includes('Yellow'))
+}
+await run("api=async()=>({text:'Hello!'});respond(turn,false,{})")
+assert.equal(run('current()'),'0-1')
+assert.equal(run('slow'),false)
+await run("api=async()=>({text:''});respond(turn,false,{})")
+assert.equal(run('current()'),'0-1')
+await run("api=async()=>{throw Error('offline')};respond(turn,false,{})")
+assert.equal(run('active'),false)
+assert.equal(run('current()'),'0-1')
+console.log('All targets, command collisions, repeated incorrect replies, Telugu coaching and failed recognition passed')

@@ -30,7 +30,8 @@ export async function handle(req,env,db){
   body=new FormData()
   body.append('file',blob,'turn.'+ext)
   body.append('model','saaras:v4')
-  body.append('mode','codemix')
+  body.append('mode','transcribe')
+  body.append('language_code','en-IN')
  }
  if(!await db.allow('voice:daily',Number(env.VOICE_DAILY_LIMIT||500),86400))return json({},429)
  const result=await fetch('https://api.sarvam.ai/'+route,{method:'POST',headers,body,signal:AbortSignal.timeout(15000)})

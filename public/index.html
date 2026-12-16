@@ -7,6 +7,7 @@ h1,h2,p{margin:0}h1{font-size:clamp(35px,5vw,54px);line-height:1.15;letter-spaci
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
 select{padding:10px;border:none;border-radius:24px;font:inherit;font-size:16px;background:white;color:#17345d;min-height:44px}#take button{margin:10px auto}html[lang=ta] h1{letter-spacing:0;line-height:1.4;font-size:30px}@media(max-width:400px){header{padding:0 7px}select{font-size:14px;padding:5px}.logo{font-size:22px}.tools button{padding:8px}}
  .auto,.opt{display:block;font-size:15px;margin:7px auto;line-height:1.45}.opt[hidden]{display:none}.opt input{vertical-align:middle;width:19px;height:19px;accent-color:#5342d9;margin-right:8px}.box .primary{margin-top:12px}.talk{margin:15px auto auto;width:min(490px,100%);padding:12px 10px 18px;border-radius:34px;background:linear-gradient(170deg,#fffffff5,#f4ffffd9);box-shadow:0 15px 45px #1d73a226}.talk #english{font-size:clamp(30px,6vw,48px);line-height:1.16;letter-spacing:-1px}.talk .subtitle{margin:6px auto;color:#415478}.talk #caption{font-size:17px;margin:10px auto;line-height:1.55;color:#4430a7}.talk #pause{margin:8px auto 0;font-size:15px;background:#e3ebfb;box-shadow:none;min-height:44px}.hearing .bot:before{border-color:#16d79e}.hearing #caption{color:#00684b;font-weight:bold}#pulse{display:flex;align-items:center;justify-content:center;gap:5px;height:36px;margin-bottom:8px}#pulse i{display:block;background:#6a56ea;border-radius:10px;height:8px;width:7px}.hearing #pulse i,.speaking #pulse i{animation:listen .67s infinite alternate ease-in-out}.hearing #pulse i{background:#02956d}#pulse i:nth-child(2n){animation-delay:-.5s}#pulse i:nth-child(3){animation-delay:-.8s}#pulse i:nth-child(5){animation-delay:-.15s}@keyframes listen{to{height:30px}}.tutor .bot{width:min(370px,76vw,40svh)}.talk #fallback{font-size:14px}.talk #fallback:not(:empty){margin-top:8px}
+[hidden]{display:none!important}#feedback{color:#73410c;font-size:16px;overflow-wrap:anywhere}#hint{font-size:22px;font-weight:700;color:#4934a6}#hint:not(:empty){margin:8px auto}#submit{font-size:17px;min-height:54px}.talk #caption{min-height:26px}
 </style>
 <header><div class="logo"><span><i></i><i></i><i></i><i></i><i></i></span>Mittu</div><div class="row tools" id="tools"></div></header>
 <main id="app"></main><div role="status" id="toast"></div>
@@ -114,7 +115,7 @@ const I=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="curr
 let token='',person='',state,screen='entry',timer,rec,busy=false,audioURL,serial=0
 let lang='te',cloud=false,accounts=true,cloudAudio,abortVoice
 const t=(en,tel,tam)=>lang==='ta'?(tam||en):lang==='te'?tel:en
-if(typeof fetch==='function')fetch('/api?action=config').then(r=>r.json()).then(x=>{cloud=x.voice;accounts=x.accounts;if(el("aiopt"))el("aiopt").hidden=!cloud}).catch(()=>{})
+if(typeof fetch==='function')fetch('/api?action=config').then(r=>r.json()).then(x=>{cloud=x.voice;accounts=x.accounts;if(screen==="entry")optionsReady()}).catch(()=>{})
 function msg(s){clearTimeout(timer);el('toast').textContent=s;timer=setTimeout(()=>el('toast').textContent='',5000)}
 async function api(path,data,key=token){
  const r=await fetch('/api?action='+path.replace('?','&'),{method:'POST',headers:{'x-sprout':'1','x-key':key},body:data instanceof Blob?data:JSON.stringify(data||{})})
@@ -159,6 +160,12 @@ function render(){
 }
 function language(value){if(busy){document.querySelector('select').value=lang;return}const a=el('username')?.value,b=el('pw')?.value;const resume=active;lang=value||'te';render();if(resume)beginTalk();if(screen==='entry'){el('username').value=a||'';if(b)el('pw').value=b}}
 function change(m){if(busy)return;if(m!=='quick'&&!accounts)return msg(t('Storage is not connected. Use quick practice.','ప్రస్తుతం పేరు మాత్రమే రాసి సాధన చేయండి.','இப்போது பெயரை மட்டும் எழுதி பயிற்சி செய்யுங்கள்.'));let a=el('username')?.value||person;mode=m;person='';go('entry');el('username').value=a}
+function optionsReady(){
+ el('aiopt').hidden=el('localOnly').hidden=!cloud
+ const action=mode==='join'?t('Sign up','ఖాతా తెరవండి','பதிவு'):mode==='login'?t('Log in','లాగిన్','உள்நுழைக'):t('Start','ప్రారంభించండి','தொடங்கு')
+ el('submit').textContent=action+(cloud?t(' • Check my words',' • నా మాటలు తనిఖీ చేయండి',' • என் சொற்களைச் சரிபார்'):t(' • Listen only',' • తనిఖీ లేదు',' • சரிபார்ப்பு இல்லை'))
+ el('submit').value=cloud?'check':'local'
+}
 function entry(){
  const quick=mode==='quick',login=mode==='login'
  app.innerHTML=`<div class="stage center">${robot()}<form class="box"><h1>${quick?t('Hi, I’m <span>Mittu!</span>','హాయ్, నేను <span>మిట్టు!</span>','வணக்கம், நான் <span>மிட்டு!</span>'):login?t('Welcome back!','మళ్ళీ స్వాగతం!','மீண்டும் வரவேற்கிறோம்!'):t('Save my practice','నా సాధనను సేవ్ చేయండి','பயிற்சியைச் சேமி')}</h1>
@@ -167,17 +174,20 @@ function entry(){
  ${quick?'':`<div class="field">${I('lock')}<input id="pw" type="password" aria-label="Password" required minlength="6" maxlength="128" autocomplete="${login?'current':'new'}-password" placeholder="${login?t('Password','పాస్‌వర్డ్','கடவுச்சொல்'):t('New password • 6+ characters','పాస్‌వర్డ్ • కనీసం 6 అక్షరాలు','கடவுச்சொல் • 6 எழுத்துகள்')}"><button class="plain" type="button" aria-label="Show password" onclick="let p=el('pw');p.type=p.type==='password'?'text':'password'">${I('eye')}</button></div>`}
  <small class="auto">${t('Allow the mic once. Reply when the green waves appear.','మైక్ అనుమతి ఇవ్వండి. ఆకుపచ్చ గీతలు కనిపిస్తే చెప్పండి.','மைக் அனுமதி கொடுங்கள். பச்சை அலைகள் வந்ததும் பேசுங்கள்.')}</small>
  ${quick?'':`<label class="opt"><input type="checkbox" id="keep">${t('Save my spoken replies','నా సమాధానాలు సేవ్ చేయండి','என் பதில்களைச் சேமிக்கவும்')}</label>`}
- <label class="opt" id="aiopt" ${cloud?'':'hidden'}><input type="checkbox" id="check">${t('Send replies to Sarvam AI for word checks','మాటలు తనిఖీ చేయడానికి సరవం ఏఐకి పంపండి','சரிபார்க்க பதில்களை சர்வம் ஏஐக்கு அனுப்பவும்')}</label>
- <button class="primary wide" id="submit">${quick?t('Talk to Mittu','మిట్టుతో మాట్లాడండి','மிட்டுவுடன் பேசுங்கள்'):login?t('Log in','లాగిన్','உள்நுழைக'):t('Create account','ఖాతా తెరవండి','கணக்கு தொடங்குங்கள்')} ${I('next')}</button>
+ <small class="auto" id="aiopt" hidden>${t('Voice checks send each reply to Sarvam AI to compare the words.','పదాలు సరిగా పలికారో చూడటానికి ప్రతి సమాధానం సరవం ఏఐకి వెళ్తుంది.','சொற்களைச் சரிபார்க்க ஒவ்வொரு பதிலும் சர்வம் ஏஐக்கு அனுப்பப்படும்.')}</small>
+ <button class="primary wide" type="submit" id="submit"></button>
+ <button class="plain" type="submit" id="localOnly" hidden>${t('Practise without checks','తనిఖీ లేకుండా సాధన','சரிபார்க்காமல் பயிற்சி')}</button>
  <div class="row">${['quick','login','join'].filter(m=>m!==mode).map(m=>`<button class="plain" type="button" onclick="change('${m}')">${m==='quick'?t('Try first','ముందు ప్రయత్నించండి','முயன்று பாருங்கள்'):m==='login'?t('Log in','లాగిన్','உள்நுழைக'):t('Create account','ఖాతా తెరవండి','கணக்கு தொடங்குங்கள்')}</button>`).join('')}</div>
  <button type="button" class="plain" onclick="tap()">${I('sound')} ${t('Listen to instructions','తెలుగులో వినండి','தமிழில் கேளுங்கள்')}</button><div id="fallback"></div></form></div>`
+ optionsReady()
  app.querySelector('form').onsubmit=async e=>{
  e.preventDefault();if(busy)return
  const name=el('username').value.trim();if(!name)return msg(t('Enter your name','పేరు రాయండి','உங்கள் பெயரை எழுதுங்கள்'))
+ const checked=e.submitter?.value==='check'&&cloud
  silence();unlock();busy=true;el('submit').disabled=true
  try{
  const res=quick?{token:'',state:{d:0,c:0,done:[]}}:await api(mode,{name,password:el('pw').value})
- saveVoice=!quick&&!!el('keep')?.checked;checkVoice=!!el('check')?.checked;token=res.token;state=res.state;person=name;intro=true;go('home')
+ saveVoice=!quick&&!!el('keep')?.checked;checkVoice=checked;token=res.token;state=res.state;person=name;intro=true;go('home')
  }catch(e){msg(e.message==='409'?t('Name taken. Add initials or log in.','ఈ పేరు ఇప్పటికే ఉంది. ఇంటి పేరు జోడించండి.','பெயர் பயன்பாட்டில் உள்ளது. முதலெழுத்தைச் சேர்க்கவும்.'):e.message==='401'?t('Check your name and password','పేరు, పాస్‌వర్డ్ చూడండి','பெயரையும் கடவுச்சொல்லையும் சரிபார்க்கவும்'):e.message==='429'?t('Try again in five minutes','ఐదు నిమిషాల తర్వాత ప్రయత్నించండి','ஐந்து நிமிடங்களில் மீண்டும் முயலுங்கள்'):t('Please check your connection','ఇంటర్నెట్ కనెక్షన్ చూడండి','இணைய இணைப்பைச் சரிபார்க்கவும்'));el('submit').disabled=false}
  finally{busy=false}
  }
@@ -193,12 +203,157 @@ const explanations={
  '14-3':'దాహం వేసినప్పుడు మర్యాదగా ఇలా అడగవచ్చు.',
  '42-2':'డాక్టర్‌కి జ్వరం గురించి ఇలా చెప్పవచ్చు.'
 }
+// Telugu reading aids are approximate. The English recording is the model to follow.
+const cues=`హె · లో|మార్ · నింగ్
+హ్యా · పీ|ఫైన్
+నేమ్|మై
+వి · లిజ్|హియర్
+ప్లీజ్|సా · రీ
+యెస్|నో
+టు · మా · రో|నైట్
+మ · దర్|ఫా · దర్
+ఓల్డర్ · సిస్టర్|ఓల్డర్ · బ్రదర్
+హౌస్|రూమ్
+ఓ · పెన్|క్లోజ్
+చెయిర్|టే · బుల్
+క్లీన్|హెల్ప్
+ఫ్రెండ్|టు · గె · దర్
+వా · టర్|మిల్క్
+రైస్|క · రీ
+మ్యాం · గో|బ · నా · నా
+ట · మా · టో|అన్ · యన్
+హాట్|కోల్డ్
+ప్లేట్|స్పూన్
+మోర్|ఇ · నఫ్
+ఎర్ · లీ|బెడ్
+సోప్|హ్యాండ్స్
+నౌ|లే · టర్
+బుక్|పేజ్
+పెన్|పే · పర్
+ఫార్మ్|వర్క్
+రెస్ట్|స్లీప్
+వన్|టూ
+షాప్|బ్యాగ్
+ప్రైస్|రూ · పీ
+కీ · లో|హాఫ్
+రెడ్|గ్రీన్
+బిగ్|స్మాల్
+మ · నీ|చేంజ్
+లెఫ్ట్|రైట్
+నియర్|ఫార్
+బస్|స్టాప్
+టి · కెట్|టౌన్
+టీ · చర్|స్టూ · డెంట్
+రెయిన్|అమ్ · బ్రె · లా
+కాల్|హియర్
+డాక్ · టర్|ఫీ · వర్
+లాస్ట్|సేఫ్
+స్లో · లీ|అ · గెన్
+మీ · నింగ్|వర్డ్
+కమ్|వి · జిట్
+మీట్|ఫ్రమ్
+లెర్న్|స్పీక్`.split('\n').map(r=>r.split('|'))
+const usage=`పాఠశాలలో స్నేహితుడిని కలిస్తే ఇలా పలకరించండి.
+మీకు ఇష్టమైన ఆట ఆడినప్పుడు కలిగే సంతోషాన్ని ఇలా చెప్పవచ్చు.
+కొత్త స్నేహితుడికి మీ పేరు చెబుతున్నట్లు ఊహించుకోండి.
+మీ ఊరు ఎక్కడో ఒకరికి చెబుతున్నట్లు ఊహించుకోండి.
+మర్యాదగా మాట్లాడేటప్పుడు ఈ మాట ఉపయోగపడుతుంది.
+ఒక ప్రశ్నకు సమాధానం చెప్పేటప్పుడు ఈ మాట వాడండి.
+రాత్రి పడుకునే ముందు రేపటి గురించి మాట్లాడుతున్నట్లు ఊహించుకోండి.
+మీ కుటుంబ ఫోటోలో అమ్మానాన్నలను చూపిస్తూ చెప్పండి.
+మీ కంటే పెద్దవారైన అక్క లేదా అన్నను పరిచయం చేస్తున్నట్లు ఊహించుకోండి.
+మీ ఇంట్లో మీకు ఇష్టమైన గదిని గుర్తు చేసుకోండి.
+మీ ఎదురుగా ఒక తలుపు ఉందని ఊహించుకోండి.
+బల్ల దగ్గర ఉన్న కుర్చీని గుర్తు చేసుకోండి.
+ఇంటిని శుభ్రం చేయడంలో సహాయం చేస్తున్నట్లు ఊహించుకోండి.
+మీ స్నేహితులతో కలిసి ఆడుతున్నట్లు ఊహించుకోండి.
+మీరు తాగడానికి ఏదైనా అడుగుతున్నట్లు ఊహించుకోండి.
+భోజనం చేసేటప్పుడు మీ కంచంలో ఏముందో చెప్పడానికి ఇది వాడవచ్చు.
+పండ్ల దుకాణంలో మీకు కావాల్సిన పండును ఇలా అడగవచ్చు.
+కూర వండేటప్పుడు వాడే ఒక కూరగాయ ఇది.
+టీ లేదా పాలు ఎలా ఉన్నాయో ఈ మాటతో చెప్పవచ్చు.
+భోజనానికి ముందు బల్ల మీద పెట్టే వస్తువు ఇది.
+భోజనం వడ్డించేటప్పుడు మీకు ఇంకా కావాలో లేదో చెప్పడానికి ఇది ఉపయోగపడుతుంది.
+పొద్దున్నే నిద్ర లేచే సమయం గుర్తు చేసుకోండి.
+సబ్బుతో చేతులు కడుక్కుంటున్నట్లు ఊహించుకోండి.
+ఒక పని ఎప్పుడు చేస్తారో చెప్పేటప్పుడు ఈ మాట వాడండి.
+పుస్తకం తెరిచి మొదటి పేజీ చూడండి.
+ఒక కాగితం మీద మీ పేరు రాస్తున్నట్లు ఊహించుకోండి.
+పొలంలో పని చేస్తున్న రైతును గుర్తు చేసుకోండి.
+పని చేసి అలసినప్పుడు మీకు ఏం కావాలో ఇలా చెప్పవచ్చు.
+మీ వేళ్లతో లెక్కపెడుతూ చెప్పండి.
+సంచి తీసుకొని దుకాణానికి వెళ్తున్నట్లు ఊహించుకోండి.
+దుకాణంలో వస్తువు ధర గురించి మాట్లాడేటప్పుడు ఇది వాడవచ్చు.
+కూరగాయలు ఎంత బరువు కావాలో చెప్పడానికి ఈ మాట వాడండి.
+మీ చుట్టూ ఈ రంగులో ఉన్న వస్తువును వెతకండి.
+మీకు కావాల్సిన చొక్కా కొలత గురించి మాట్లాడుతున్నట్లు ఊహించుకోండి.
+దుకాణంలో డబ్బు ఇచ్చి చిల్లర తీసుకుంటున్నట్లు ఊహించుకోండి.
+దారి చెప్పేటప్పుడు చేతితో ఆ వైపు చూపిస్తూ పలకండి.
+మీ ఇంటి నుంచి బడి ఎంత దూరమో చెప్పేటప్పుడు ఈ మాట ఉపయోగపడుతుంది.
+బస్సులో ప్రయాణం చేస్తున్నట్లు ఊహించుకోండి.
+పట్టణానికి వెళ్లడానికి టికెట్ అడుగుతున్నట్లు ఊహించుకోండి.
+మీ తరగతి గదిలో ఉన్నవారిని గుర్తు చేసుకోండి.
+వానలో గొడుగు పట్టుకుని వెళ్తున్నట్లు ఊహించుకోండి.
+ఫోన్‌లో మాట్లాడుతున్నట్లు ఊహించుకోండి.
+జ్వరం వచ్చినప్పుడు డాక్టర్ దగ్గరకు వెళ్లిన సందర్భం గుర్తు చేసుకోండి.
+కొత్త ఊరిలో దారి వెతుకుతున్నట్లు ఊహించుకోండి.
+ఎవరైనా వేగంగా మాట్లాడితే ఈ మాటతో సహాయం అడగవచ్చు.
+కొత్త పదానికి అర్థం అడుగుతున్నట్లు ఊహించుకోండి.
+స్నేహితుడిని ఇంటికి పిలిచేటప్పుడు ఈ మాట ఉపయోగపడుతుంది.
+కొత్త వ్యక్తిని కలిసినప్పుడు పరిచయం చేసుకుంటున్నట్లు ఊహించుకోండి.
+ఇంగ్లీష్ నేర్చుకుని మాట్లాడటం గురించి చెబుతున్నట్లు ఊహించుకోండి.`.split('\n')
+function meaningFor(n){
+ const [d,c]=n.split('-').map(Number)
+ const context=explanations[n]||(c<2?usage[d]:'')
+ return 'అంటే '+card(n,true)+(c<2?'. ':' ')+context
+}
+function words(text){
+ return text.normalize('NFKC').toLowerCase().replace(/[’']/g,'').replace(/[^\p{L}\p{M}\d]+/gu,' ').trim().split(/\s+/).filter(Boolean)
+ .flatMap(x=>({im:'i am',its:'it is',dont:'do not',lets:'let us',whats:'what is','1':'one','2':'two','3':'three','4':'four','9':'nine','10':'ten'})[x]?.split?.(' ')||[x])
+}
+function compareReply(n,heard){
+ const target=words(card(n)),reply=words(heard)
+ if(!reply.length)return {kind:'empty'}
+ const phrase=reply.join(' ')
+ const properName=n==='2-3'&&/^my name is [a-z]+( [a-z]+){0,3}$/.test(phrase)
+ if(phrase===target.join(' ')||properName)return {kind:'match'}
+ // Commands are checked after answers because Stop and Again are practice words.
+ if(['pause','stop','ఆపు','ఆపండి','நிறுத்து'].includes(phrase))return {kind:'pause'}
+ if(['again','repeat','మళ్ళీ','మళ్లీ','மீண்டும்'].includes(phrase))return {kind:'repeat'}
+ const offset=target.findIndex((word,i)=>word!==reply[i])
+ return {kind:'retry',focus:target.length>1&&offset>=0?target[offset]:''}
+}
+function coaching(n,focus){
+ const model=card(n)
+ const lines=[[lang,t('Listen carefully. Let’s try again.','పరవాలేదు. నెమ్మదిగా విని మళ్లీ ప్రయత్నిద్దాం.','பரவாயில்லை. மெதுவாகக் கேட்டு மீண்டும் முயல்வோம்.')]]
+ if(lang==='te')lines.push(['te',meaningFor(n)])
+ if(lang==='ta')lines.push(['ta','இதன் பொருள் '+card(n,true)])
+ if(focus)lines.push([lang,t('Listen to this word.','ఈ పదాన్ని జాగ్రత్తగా వినండి.','இந்தச் சொல்லைக் கவனமாகக் கேளுங்கள்.')],['en',focus])
+ lines.push(['en',model],[lang,t('Now you say it.','ఇప్పుడు మీరు కూడా అలాగే పలకండి.','இப்போது நீங்களும் சொல்லுங்கள்.')])
+ return lines
+}
+function retryWord(id,heard,focus){
+ const n=current()
+ slow=true
+ const help=lang==='te'&&state.c<2?cues[state.d][state.c]:focus
+ el('feedback').textContent=t('I heard “','నాకు వినిపించింది “','நான் கேட்டது “')+heard.slice(0,100)+'”'
+ el('hint').textContent=help||''
+ say(coaching(n,focus),()=>setTimeout(()=>listen(id,false),220))
+}
+function uncertain(id){
+ if(id!==turn)return
+ el('feedback').textContent='';el('hint').textContent=''
+ const message=t('I couldn’t check that. Please say it again.','నాకు స్పష్టంగా వినిపించలేదు. మళ్లీ పలకండి.','தெளிவாகக் கேட்கவில்லை. மீண்டும் சொல்லுங்கள்.')
+ if(++failedChecks>=2)return pauseTalk(t('Unable to check. Resume to retry this word.','తనిఖీ చేయలేకపోయాను. ఇదే పదం మళ్లీ ప్రయత్నించడానికి కొనసాగించండి.','சரிபார்க்க முடியவில்லை. இதே சொல்லை மீண்டும் முயலத் தொடரவும்.'))
+ say([[lang,message],['en',card(current())]],()=>setTimeout(()=>listen(id,false),220))
+}
+
 function scriptFor(n,first){
  const en=card(n),meaning=card(n,true),items=[]
  if(first)items.push([lang,t('Hello! I am Mittu. Listen first, then speak with me.','నమస్కారం! నేను మీ మిట్టుని. నేను చెబుతాను. మీరు నెమ్మదిగా నా వెంట చెప్పండి.','வணக்கம்! நான் மிட்டு. முதலில் கேளுங்கள். பிறகு என்னுடன் மெதுவாகச் சொல்லுங்கள்.')])
  items.push(['en',en])
  if(lang==='ta')items.push(['ta','இதன் பொருள், '+meaning+' '+(n==='0-0'?'ஒருவரைச் சந்திக்கும் போது இப்படிச் சொல்லலாம். ':'')+'இப்போது நீங்களும் சொல்லுங்கள்.'])
- else if(lang==='te')items.push(['te','అంటే, '+meaning+' '+(explanations[n]||'')+' ఇప్పుడు మీరు కూడా ఒకసారి'])
+ else if(lang==='te')items.push(['te',meaningFor(n)+' ఇప్పుడు మీరు కూడా ఒకసారి'])
  else items.push(['en','Now you try. Say it slowly.'])
  items.push(['en',en])
  if(lang==='te')items.push(['te','అని అనండి.'])
@@ -286,7 +441,10 @@ function pauseTalk(reason){
  el('caption').textContent=reason||t('Paused','ఆగింది','இடைநிறுத்தம்')
  el('pause').textContent=t('▶ Resume','▶ కొనసాగించండి','▶ தொடரவும்')
 }
+let failedChecks=0
 function showWord(){
+ el('hint').textContent=''
+ el('feedback').textContent='' 
  el('english').textContent=card(current())
  el('meaning').textContent=lang==='en'?'':card(current(),true)
 }
@@ -294,7 +452,7 @@ function tutor(){
  app.innerHTML=`<div class="stage center tutor">${robot()}<div class="talk">
  <div id="pulse"><i></i><i></i><i></i><i></i><i></i></div>
  <h1 id="english" lang="en"></h1><div class="subtitle" id="meaning"></div>
- <div role="status" id="caption"></div><div id="fallback"></div>
+ <div id="feedback"></div><div id="hint"></div><div role="status" id="caption"></div><div id="fallback"></div>
  <button id="pause" onclick="tap()"></button></div></div>`
  showWord()
  el('pause').textContent=t('▶ Resume','▶ కొనసాగించండి','▶ தொடரவும்')
@@ -317,7 +475,7 @@ async function beginTalk(){
  if(id!==turn)return
  meter=ctx.createAnalyser();meter.fftSize=2048
  ctx.createMediaStreamSource(input).connect(meter)
- misses=0;promptWord(id,false)
+ misses=0;failedChecks=0;slow=false;promptWord(id,false)
  }catch{if(id===turn)pauseTalk(micHelp())}
 }
 function promptWord(id,retry){
@@ -370,6 +528,7 @@ function listen(id,retry){
    if(id!==turn)return
    if(result==='quiet'){
     if(!retry)return promptWord(id,true)
+    if(checkVoice)return pauseTalk(t('Ready? Resume this word.','సిద్ధంగా ఉన్నప్పుడు ఇదే పదం మళ్లీ ప్రయత్నించండి.','தயாரானதும் இதே சொல்லைத் தொடரவும்.'))
     if(++misses>=2)return pauseTalk(t('Take a break. Resume when ready.','విరామం తీసుకోండి. సిద్ధమైనప్పుడు కొనసాగించండి.','தயாரானதும் தொடருங்கள்.'))
     return forward(id,false)
    }
@@ -380,25 +539,26 @@ function listen(id,retry){
   if(recorder?.state==='recording'){recorder.onstop=end;recorder.stop()}else end()
  },35)
 }
-const normalize=x=>x.normalize('NFC').toLowerCase().replace(/[\p{P}\p{S}\s]/gu,'')
 async function respond(id,retry,clip){
  const n=current()
  el('caption').textContent=t('One moment…','ఒక్క క్షణం…','ஒரு நிமிடம்…')
  if(token&&saveVoice&&clip)api('record?n='+n,clip).catch(()=>{if(turn===id)msg(t('Clip not saved','రికార్డింగ్ సేవ్ కాలేదు','பதிவு சேமிக்கப்படவில்லை'))})
- let matched=null
- if(checkVoice&&cloud&&clip){
-  try{
-   const {text}=await api('listen',clip)
-   if(turn!==id)return
-   const phrase=normalize(text)
-   if(['pause','stop','ఆపు','ఆపండి','நிறுத்து'].includes(phrase))return pauseTalk()
-   if(['again','repeat','మళ్ళీ','మళ్లీ','மீண்டும்'].includes(phrase))return promptWord(id,true)
-   matched=phrase===normalize(card(n))||(n==='2-3'&&/^mynameis.+/.test(phrase))
-  }catch{if(turn!==id)return;msg(t('Voice check unavailable','మాటల తనిఖీ అందుబాటులో లేదు','சரிபார்க்க முடியவில்லை'))}
- }
- if(matched===false&&!retry)return promptWord(id,true)
- const praiseLine=matched===true?t('Well done!','చాలా బాగుంది!','அருமை!'):t('Good effort!','మంచి ప్రయత్నం!','நல்ல முயற்சி!')
- say([[lang,praiseLine]],()=>forward(id,true))
+ if(!checkVoice)return forward(id,true)
+ if(!clip||!cloud)return uncertain(id)
+ let text
+ try{text=(await api('listen',clip)).text}
+ catch{if(id===turn)uncertain(id);return}
+ if(id!==turn)return
+ const reply=compareReply(n,text||'')
+ if(reply.kind==='empty')return uncertain(id)
+ failedChecks=0
+ if(reply.kind==='pause')return pauseTalk()
+ if(reply.kind==='repeat')return promptWord(id,false)
+ if(reply.kind==='retry')return retryWord(id,text,reply.focus)
+ slow=false
+ el('hint').textContent=''
+ el('feedback').textContent='✓ '+text.slice(0,100)
+ say([[lang,t('That matches. Well done!','సరిగ్గా చెప్పారు! శభాష్!','சரியாகச் சொன்னீர்கள்! அருமை!')]],()=>forward(id,true))
 }
 async function forward(id,answered){
  if(id!==turn)return
