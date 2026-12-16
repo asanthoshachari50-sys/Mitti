@@ -6,6 +6,7 @@ h1,h2,p{margin:0}h1{font-size:clamp(35px,5vw,54px);line-height:1.15;letter-spaci
 @media(max-width:720px){body:before{background-size:146% 100%;background-position:9% center}header{height:66px;padding:0 12px}.logo{font-size:26px;gap:6px}.logo span{padding:6px;gap:2px;border-radius:11px}.logo i{width:3px}.logo i:nth-child(3){height:21px}.tools{gap:5px}.tools button{padding:9px 11px;font-size:14px;min-height:43px}.tools button svg{width:20px}.hide{display:none}.stage{min-height:calc(96svh - 74px)}.bot{width:min(71vw,35svh)}.box{margin-top:10px}.primary{font-size:18px}.bubble button{padding:12px;font-size:16px}.bubble{padding:19px 10px}.bubble .row{gap:6px}.subtitle{font-size:19px}.box p{font-size:17px}.pad{padding:15px}main{padding-bottom:20px}.plain{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
 select{padding:10px;border:none;border-radius:24px;font:inherit;font-size:16px;background:white;color:#17345d;min-height:44px}#take button{margin:10px auto}html[lang=ta] h1{letter-spacing:0;line-height:1.4;font-size:30px}@media(max-width:400px){header{padding:0 7px}select{font-size:14px;padding:5px}.logo{font-size:22px}.tools button{padding:8px}}
+ .auto,.opt{display:block;font-size:15px;margin:7px auto;line-height:1.45}.opt[hidden]{display:none}.opt input{vertical-align:middle;width:19px;height:19px;accent-color:#5342d9;margin-right:8px}.box .primary{margin-top:12px}.talk{margin:15px auto auto;width:min(490px,100%);padding:12px 10px 18px;border-radius:34px;background:linear-gradient(170deg,#fffffff5,#f4ffffd9);box-shadow:0 15px 45px #1d73a226}.talk #english{font-size:clamp(30px,6vw,48px);line-height:1.16;letter-spacing:-1px}.talk .subtitle{margin:6px auto;color:#415478}.talk #caption{font-size:17px;margin:10px auto;line-height:1.55;color:#4430a7}.talk #pause{margin:8px auto 0;font-size:15px;background:#e3ebfb;box-shadow:none;min-height:44px}.hearing .bot:before{border-color:#16d79e}.hearing #caption{color:#00684b;font-weight:bold}#pulse{display:flex;align-items:center;justify-content:center;gap:5px;height:36px;margin-bottom:8px}#pulse i{display:block;background:#6a56ea;border-radius:10px;height:8px;width:7px}.hearing #pulse i,.speaking #pulse i{animation:listen .67s infinite alternate ease-in-out}.hearing #pulse i{background:#02956d}#pulse i:nth-child(2n){animation-delay:-.5s}#pulse i:nth-child(3){animation-delay:-.8s}#pulse i:nth-child(5){animation-delay:-.15s}@keyframes listen{to{height:30px}}.tutor .bot{width:min(370px,76vw,40svh)}.talk #fallback{font-size:14px}.talk #fallback:not(:empty){margin-top:8px}
 </style>
 <header><div class="logo"><span><i></i><i></i><i></i><i></i><i></i></span>Mittu</div><div class="row tools" id="tools"></div></header>
 <main id="app"></main><div role="status" id="toast"></div>
@@ -113,14 +114,14 @@ const I=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="curr
 let token='',person='',state,screen='entry',timer,rec,busy=false,audioURL,serial=0
 let lang='te',cloud=false,accounts=true,cloudAudio,abortVoice
 const t=(en,tel,tam)=>lang==='ta'?(tam||en):lang==='te'?tel:en
-if(typeof fetch==='function')fetch('/api?action=config').then(r=>r.json()).then(x=>{cloud=x.voice;accounts=x.accounts}).catch(()=>{})
+if(typeof fetch==='function')fetch('/api?action=config').then(r=>r.json()).then(x=>{cloud=x.voice;accounts=x.accounts;if(el("aiopt"))el("aiopt").hidden=!cloud}).catch(()=>{})
 function msg(s){clearTimeout(timer);el('toast').textContent=s;timer=setTimeout(()=>el('toast').textContent='',5000)}
 async function api(path,data,key=token){
  const r=await fetch('/api?action='+path.replace('?','&'),{method:'POST',headers:{'x-sprout':'1','x-key':key},body:data instanceof Blob?data:JSON.stringify(data||{})})
  if(!r.ok)throw Error(r.status)
  return path.startsWith('clip')?r.blob():r.json()
 }
-const robot=()=>`<button class="bot" aria-label="${t('Tap Mittu to listen','మిట్టుని తాకి వినండి','கேட்க மிட்டுவைத் தொடுங்கள்')}" onclick="tap()"><svg viewBox="0 0 360 330" aria-hidden="true">
+const robot=()=>`<button class="bot" aria-label="${screen==='home'?t('Pause or resume','ఆపండి లేదా కొనసాగించండి','இடைநிறுத்து அல்லது தொடரவும்'):t('Tap Mittu to listen','మిట్టుని తాకి వినండి','கேட்க மிட்டுவைத் தொடுங்கள்')}" onclick="tap()"><svg viewBox="0 0 360 330" aria-hidden="true">
 <defs>
 <radialGradient id="shell" cx=".34" cy=".22" r=".8"><stop stop-color="#fff"/><stop offset=".56" stop-color="#fffafa"/><stop offset=".85" stop-color="#c9defc"/><stop offset="1" stop-color="#8ca5dc"/></radialGradient>
 <radialGradient id="blue" cx=".32" cy=".17" r=".83"><stop stop-color="#d6caff"/><stop offset=".35" stop-color="#9780ff"/><stop offset=".78" stop-color="#6149dc"/><stop offset="1" stop-color="#39238e"/></radialGradient>
@@ -141,7 +142,7 @@ const robot=()=>`<button class="bot" aria-label="${t('Tap Mittu to listen','మ�
 <g class="eyes" fill="#62faff" style="filter:drop-shadow(0 0 6px #00c3fe)"><rect x="125" y="118" width="22" height="40" rx="11"/><rect x="213" y="118" width="22" height="40" rx="11"/><g fill="white"><circle cx="133" cy="126" r="5"/><circle cx="221" cy="126" r="5"/></g></g>
 <g fill="#ff849c"><ellipse cx="119" cy="163" rx="12" ry="6"/><ellipse cx="241" cy="163" rx="12" ry="6"/></g>
 <g class="mouth"><path d="M161 158Q180 164 199 158C196 186 164 186 161 158" fill="#67efff"/><path d="M169 173Q180 164 191 173Q180 182 169 173" fill="#fb7f9f"/></g></svg></button>`
-let mode='quick',intro=true,spoken=0,utterance,started=false,slow=false,praise=false
+let mode='quick',intro=true,spoken=0,utterance,slow=false
 const current=()=>state.d+'-'+state.c
 const card=(n,tel=false)=>{const [d,c]=n.split('-').map(Number);return tel&&lang==='ta'?tamil[d][c]:rows[d][2+c*2+Number(tel)]}
 function silence(){
@@ -150,12 +151,13 @@ function silence(){
 }
 window.speechSynthesis?.getVoices()
 function render(){
+ if(active)stopTalk()
  serial++;silence();if(audioURL)URL.revokeObjectURL(audioURL)
  document.documentElement.lang=lang
  el('tools').innerHTML=`<select aria-label="Language" onchange="language(this.value)"><option value="te" ${lang==='te'?'selected':''}>తెలుగు</option><option value="ta" ${lang==='ta'?'selected':''}>தமிழ்</option><option value="en" ${lang==='en'?'selected':''}>English</option></select>`+(token&&screen!=='library'?`<button aria-label="My recordings" onclick="if(!busy)go('library')">${I('mic')}<span class="hide">${t('My recordings','నా రికార్డులు','என் பதிவுகள்')}</span></button>`:'')+(person?`<button aria-label="Sign out" onclick="logout()">${I('exit')}</button>`:'')
  if(screen==='entry')entry();else if(screen==='library')library();else tutor()
 }
-function language(value){if(busy){document.querySelector('select').value=lang;return}const a=el('username')?.value,b=el('pw')?.value;lang=value||'te';render();if(screen==='entry'){el('username').value=a||'';if(b)el('pw').value=b}}
+function language(value){if(busy){document.querySelector('select').value=lang;return}const a=el('username')?.value,b=el('pw')?.value;const resume=active;lang=value||'te';render();if(resume)beginTalk();if(screen==='entry'){el('username').value=a||'';if(b)el('pw').value=b}}
 function change(m){if(busy)return;if(m!=='quick'&&!accounts)return msg(t('Storage is not connected. Use quick practice.','ప్రస్తుతం పేరు మాత్రమే రాసి సాధన చేయండి.','இப்போது பெயரை மட்டும் எழுதி பயிற்சி செய்யுங்கள்.'));let a=el('username')?.value||person;mode=m;person='';go('entry');el('username').value=a}
 function entry(){
  const quick=mode==='quick',login=mode==='login'
@@ -163,21 +165,24 @@ function entry(){
  <p>${quick?t('Let’s speak English together!','కలిసి ఇంగ్లీష్ మాట్లాడదాం!','சேர்ந்து ஆங்கிலம் பேசலாம்!'):t('Keep your voice and progress private.','మీ గొంతు, సాధన మీకు మాత్రమే కనిపిస్తాయి.','உங்கள் குரல் பதிவுகளையும் முன்னேற்றத்தையும் சேமிக்கவும்.')}</p>
  <div class="field">${I('user')}<input aria-label="Your name" id="username" maxlength="42" required placeholder="${t('Your name • మీ పేరు','మీ పేరు','உங்கள் பெயர்')}" autocomplete="username"></div>
  ${quick?'':`<div class="field">${I('lock')}<input id="pw" type="password" aria-label="Password" required minlength="6" maxlength="128" autocomplete="${login?'current':'new'}-password" placeholder="${login?t('Password','పాస్‌వర్డ్','கடவுச்சொல்'):t('New password • 6+ characters','పాస్‌వర్డ్ • కనీసం 6 అక్షరాలు','கடவுச்சொல் • 6 எழுத்துகள்')}"><button class="plain" type="button" aria-label="Show password" onclick="let p=el('pw');p.type=p.type==='password'?'text':'password'">${I('eye')}</button></div>`}
+ <small class="auto">${t('Allow the mic once. Reply when the green waves appear.','మైక్ అనుమతి ఇవ్వండి. ఆకుపచ్చ గీతలు కనిపిస్తే చెప్పండి.','மைக் அனுமதி கொடுங்கள். பச்சை அலைகள் வந்ததும் பேசுங்கள்.')}</small>
+ ${quick?'':`<label class="opt"><input type="checkbox" id="keep">${t('Save my spoken replies','నా సమాధానాలు సేవ్ చేయండి','என் பதில்களைச் சேமிக்கவும்')}</label>`}
+ <label class="opt" id="aiopt" ${cloud?'':'hidden'}><input type="checkbox" id="check">${t('Send replies to Sarvam AI for word checks','మాటలు తనిఖీ చేయడానికి సరవం ఏఐకి పంపండి','சரிபார்க்க பதில்களை சர்வம் ஏஐக்கு அனுப்பவும்')}</label>
  <button class="primary wide" id="submit">${quick?t('Talk to Mittu','మిట్టుతో మాట్లాడండి','மிட்டுவுடன் பேசுங்கள்'):login?t('Log in','లాగిన్','உள்நுழைக'):t('Create account','ఖాతా తెరవండి','கணக்கு தொடங்குங்கள்')} ${I('next')}</button>
  <div class="row">${['quick','login','join'].filter(m=>m!==mode).map(m=>`<button class="plain" type="button" onclick="change('${m}')">${m==='quick'?t('Try first','ముందు ప్రయత్నించండి','முயன்று பாருங்கள்'):m==='login'?t('Log in','లాగిన్','உள்நுழைக'):t('Create account','ఖాతా తెరవండి','கணக்கு தொடங்குங்கள்')}</button>`).join('')}</div>
  <button type="button" class="plain" onclick="tap()">${I('sound')} ${t('Listen to instructions','తెలుగులో వినండి','தமிழில் கேளுங்கள்')}</button><div id="fallback"></div></form></div>`
  app.querySelector('form').onsubmit=async e=>{
  e.preventDefault();if(busy)return
  const name=el('username').value.trim();if(!name)return msg(t('Enter your name','పేరు రాయండి','உங்கள் பெயரை எழுதுங்கள்'))
- busy=true;el('submit').disabled=true
+ silence();unlock();busy=true;el('submit').disabled=true
  try{
  const res=quick?{token:'',state:{d:0,c:0,done:[]}}:await api(mode,{name,password:el('pw').value})
- token=res.token;state=res.state;person=name;intro=true;started=false;praise=false;go('home')
+ saveVoice=!quick&&!!el('keep')?.checked;checkVoice=!!el('check')?.checked;token=res.token;state=res.state;person=name;intro=true;go('home')
  }catch(e){msg(e.message==='409'?t('Name taken. Add initials or log in.','ఈ పేరు ఇప్పటికే ఉంది. ఇంటి పేరు జోడించండి.','பெயர் பயன்பாட்டில் உள்ளது. முதலெழுத்தைச் சேர்க்கவும்.'):e.message==='401'?t('Check your name and password','పేరు, పాస్‌వర్డ్ చూడండి','பெயரையும் கடவுச்சொல்லையும் சரிபார்க்கவும்'):e.message==='429'?t('Try again in five minutes','ఐదు నిమిషాల తర్వాత ప్రయత్నించండి','ஐந்து நிமிடங்களில் மீண்டும் முயலுங்கள்'):t('Please check your connection','ఇంటర్నెట్ కనెక్షన్ చూడండి','இணைய இணைப்பைச் சரிபார்க்கவும்'));el('submit').disabled=false}
  finally{busy=false}
  }
 }
-function go(s){screen=s;render();scrollTo(0,0)}
+function go(s){screen=s;render();scrollTo(0,0);if(s==='home')beginTalk()}
 function logout(){if(busy)return;mode=token?'login':'quick';if(token)api('logout').catch(()=>{});token='';person='';state=null;go('entry')}
 const explanations={
  '0-0':'ఎవరినైనా కలిసినప్పుడు ఇలా పలకరించవచ్చు.',
@@ -224,18 +229,18 @@ async function cloudSpeak(lang,text,id,next,fallback){
   a.onerror=bad;await a.play().catch(bad)
  }catch{if(id===spoken)fallback()}
 }
-function say(lines){
+function say(lines,done){
  silence();const id=spoken,synth=window.speechSynthesis,box=el('fallback'),caption=el('caption')
  if(box)box.innerHTML=''
  let missing=false
  const full=lines.filter(x=>x[1]!==person).map(x=>x[1]).join(' ')
  function unavailable(lang,line){
- if(missing||!box||line===person)return;missing=true
+ if(missing||!box||line===person)return;missing=true;if(screen==='home'){box.textContent=t('Voice unavailable • Follow the captions','గొంతు అందుబాటులో లేదు • అక్షరాలు చూడండి','குரல் கிடைக்கவில்லை • வரிகளைப் படிக்கவும்');return}
  box.textContent=full;box.insertAdjacentHTML('beforeend','<a target="_blank" rel="noopener noreferrer" href="https://translate.google.com/?sl='+lang+'&tl='+(lang==='te'?'en':'te')+'&text='+encodeURIComponent(line)+'&op=translate">'+t('Voice unavailable · Listen in Translate ↗','గొంతు అందుబాటులో లేదు · ట్రాన్స్‌లేట్‌లో వినండి ↗','குரல் கிடைக்கவில்லை · மொழிபெயர்ப்பில் கேளுங்கள் ↗')+'</a>')
  }
  function next(){
  if(id!==spoken)return
- if(!lines.length){app.className='';if(caption)caption.textContent=praise?t('Great effort!','చాలా బాగా ప్రయత్నించారు!','நல்ல முயற்சி!'):t('Your turn! Say it aloud.','మీ వంతు! ఒకసారి చెప్పండి.','உங்கள் முறை! சொல்லுங்கள்.');return}
+ if(!lines.length){app.className='';done?.();return}
  const [lang,line]=lines.shift()
  if(caption)caption.textContent=line
  const skip=()=>{unavailable(lang,line);app.className='';setTimeout(next,Math.min(7500,Math.max(1250,line.length*72)))}
@@ -259,33 +264,157 @@ function say(lines){
 function tap(){
  if(busy)return
  if(screen==='entry')return say([[lang,mode==='quick'?t('Type your name and tap the purple button.','మీ పేరు రాసి ఊదా రంగు బటన్ నొక్కండి.','உங்கள் பெயரை எழுதி ஊதா நிறப் பொத்தானை அழுத்துங்கள்.'):t('Enter your name and password.','మీ పేరు, పాస్‌వర్డ్ రాయండి.','உங்கள் பெயரையும் கடவுச்சொல்லையும் எழுதுங்கள்.')]])
- const first=intro;intro=false;praise=false
- if(!started){started=true;tutor()}
- say(scriptFor(current(),first))
+ if(active)pauseTalk()
+ else beginTalk()
+}
+let turn=0,active=false,streamIn,ctx,meter,watch,listenRecorder,saveVoice=false,checkVoice=false,misses=0
+function unlock(){
+ try{
+ if(!ctx||ctx.state==='closed')ctx=new AudioContext()
+ ctx.resume().catch(()=>{})
+ }catch{}
+}
+function stopTalk(){
+ turn++;active=false;clearInterval(watch);silence()
+ if(listenRecorder?.state==='recording')listenRecorder.stop()
+ streamIn?.getTracks().forEach(x=>x.stop());streamIn=null
+ ctx?.close().catch(()=>{});ctx=null;meter=null
+}
+function pauseTalk(reason){
+ stopTalk()
+ if(screen!=='home')return
+ el('caption').textContent=reason||t('Paused','ఆగింది','இடைநிறுத்தம்')
+ el('pause').textContent=t('▶ Resume','▶ కొనసాగించండి','▶ தொடரவும்')
+}
+function showWord(){
+ el('english').textContent=card(current())
+ el('meaning').textContent=lang==='en'?'':card(current(),true)
 }
 function tutor(){
+ app.innerHTML=`<div class="stage center tutor">${robot()}<div class="talk">
+ <div id="pulse"><i></i><i></i><i></i><i></i><i></i></div>
+ <h1 id="english" lang="en"></h1><div class="subtitle" id="meaning"></div>
+ <div role="status" id="caption"></div><div id="fallback"></div>
+ <button id="pause" onclick="tap()"></button></div></div>`
+ showWord()
+ el('pause').textContent=t('▶ Resume','▶ కొనసాగించండి','▶ தொடரவும்')
+}
+const micHelp=()=>t('Allow microphone access, then resume.','మైక్ అనుమతి ఇచ్చి కొనసాగించండి.','மைக்ரோஃபோனை அனுமதித்து தொடரவும்.')
+async function beginTalk(){
+ if(active||screen!=='home'||document.hidden)return
+ unlock();const id=++turn;active=true
+ el('pause').textContent=t('Ⅱ Pause','Ⅱ ఆపండి','Ⅱ இடைநிறுத்து')
+ el('caption').textContent=t('Getting ready…','సిద్ధం అవుతున్నాను…','தயாராகிறேன்…')
+ try{
+ if(!ctx)throw Error()
+ const input=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})
+ if(turn!==id){input.getTracks().forEach(x=>x.stop());return}
+ streamIn=input
+ const track=input.getAudioTracks()[0]
+ track.enabled=false
+ track.onended=()=>{if(id===turn)pauseTalk(micHelp())}
+ await ctx.resume()
+ if(id!==turn)return
+ meter=ctx.createAnalyser();meter.fftSize=2048
+ ctx.createMediaStreamSource(input).connect(meter)
+ misses=0;promptWord(id,false)
+ }catch{if(id===turn)pauseTalk(micHelp())}
+}
+function promptWord(id,retry){
+ if(id!==turn)return
+ showWord()
+ const lines=retry?[[lang,t('Let’s try together. Say','మరోసారి ప్రయత్నిద్దాం. నాతో చెప్పండి.','மீண்டும் முயற்சி செய்வோம். என்னுடன் சொல்லுங்கள்.')],['en',card(current())]]:scriptFor(current(),intro)
+ intro=false
+ say(lines,()=>setTimeout(()=>listen(id,retry),190))
+}
+function detector(){
+ let onset=null,last=0,started=false
+ return (time,volume)=>{
+  if(volume>=.019){
+   if(onset===null||time-last>110)onset=time
+   last=time
+   if(time-onset>=110)started=true
+  }
+  if(started)return time-last>=1050||time>=16000?'answer':'talking'
+  if(time>=3000&&!(onset!==null&&onset<3000&&time-last<=110&&time<3200))return 'quiet'
+  return 'wait'
+ }
+}
+function listen(id,retry){
+ if(id!==turn)return
+ if(ctx.state!=='running')return pauseTalk(micHelp())
+ const track=streamIn.getAudioTracks()[0]
+ track.enabled=true
+ const buffer=new Float32Array(meter.fftSize),detect=detector(),parts=[]
+ let recorder
+ if(saveVoice||checkVoice){
+  try{
+   recorder=listenRecorder=new MediaRecorder(streamIn,{audioBitsPerSecond:40000})
+   recorder.ondataavailable=e=>{if(e.data.size)parts.push(e.data)}
+   recorder.onerror=()=>{if(id===turn)pauseTalk(micHelp())}
+   recorder.start()
+  }catch{recorder=null;msg(t('Recording unavailable','రికార్డింగ్ అందుబాటులో లేదు','பதிவு கிடைக்கவில்லை'))}
+ }
+ app.className='hearing'
+ el('caption').textContent=t('Your turn • Listening…','మీ వంతు • వింటున్నాను…','உங்கள் முறை • கேட்கிறேன்…')
+ const start=performance.now()
+ watch=setInterval(()=>{
+  if(id!==turn)return
+  meter.getFloatTimeDomainData(buffer)
+  let power=0
+  for(const x of buffer)power+=x*x
+  const result=detect(performance.now()-start,Math.sqrt(power/buffer.length))
+  if(result==='wait'||result==='talking')return
+  clearInterval(watch);track.enabled=false;app.className=''
+  const end=()=>{
+   if(id!==turn)return
+   if(result==='quiet'){
+    if(!retry)return promptWord(id,true)
+    if(++misses>=2)return pauseTalk(t('Take a break. Resume when ready.','విరామం తీసుకోండి. సిద్ధమైనప్పుడు కొనసాగించండి.','தயாரானதும் தொடருங்கள்.'))
+    return forward(id,false)
+   }
+   misses=0
+   const clip=parts.length?new Blob(parts,{type:parts[0].type||recorder.mimeType}):null
+   respond(id,retry,clip)
+  }
+  if(recorder?.state==='recording'){recorder.onstop=end;recorder.stop()}else end()
+ },35)
+}
+const normalize=x=>x.normalize('NFC').toLowerCase().replace(/[\p{P}\p{S}\s]/gu,'')
+async function respond(id,retry,clip){
  const n=current()
- app.innerHTML=`<div class="stage center">${robot()}<section class="bubble panel">
- ${!started?`<h1 id="hello"></h1><p>${t('Tap me to start speaking.','మాట్లాడటానికి నన్ను తాకండి.','பேச என்னைத் தொடுங்கள்.')}</p><button class="primary" style="margin:auto" onclick="tap()">${I('sound')} ${t('Tap to talk','నన్ను తాకండి','பேசத் தொடுங்கள்')}</button>`:
- `<div class="accent" id="caption" aria-live="polite">${praise?t('Great effort!','చాలా బాగా ప్రయత్నించారు!','நல்ல முயற்சி!'):t('Listen and repeat','విని చెప్పండి','கேட்டுச் சொல்லுங்கள்')}</div>
- <h1 lang="en">${card(n)}</h1>${lang==='en'?'':'<div class="subtitle" lang="'+lang+'">'+card(n,true)+'</div>'}
- <div class="row wrap"><button onclick="tap()">${I('sound')}${t('Again','మళ్ళీ','மீண்டும்')}</button><button onclick="if(!busy){slow=!slow;tutor();tap()}">${slow?t('Normal speed','మామూలుగా','இயல்பான வேகம்'):t('Slower','నెమ్మదిగా','மெதுவாக')}</button></div>
- <div class="row wrap"><button class="mic" id="mic" onclick="record('${n}')">${I('mic')}${t('My turn','నా వంతు','என் முறை')}</button><button class="primary" onclick="advance()">${t('Next','తర్వాత','அடுத்து')}${I('next')}</button></div>
- <small role="status" id="status">${token?t('Tap My turn to record and save.','రికార్డ్ చేయడానికి నా వంతు నొక్కండి.','பதிவு செய்ய என் முறை என்பதைத் தொடுங்கள்.'):t('Practice only • Your voice stays on this page.','సాధన మాత్రమే • మీ గొంతు ఈ పేజీలోనే ఉంటుంది.','பயிற்சி மட்டும் • இந்தப் பக்கத்தில் மட்டும் கேட்கலாம்.')}</small><div id="take"></div>`}
- <div id="fallback"></div>
- ${token?`<button class="plain" onclick="if(!busy)go('library')">${I('mic')} ${t('My recordings','నా రికార్డులు','என் பதிவுகள்')}</button>`:`<button class="plain" onclick="if(!busy)change('join')">${t('Create an account for saved practice','సాధనను సేవ్ చేయడానికి ఖాతా తెరవండి','பயிற்சியைச் சேமிக்க கணக்கு தொடங்குங்கள்')}</button>`}
- </section></div>`
- if(!started)el('hello').textContent=t('Hi, ','హాయ్, ','வணக்கம், ')+person+'!'
+ el('caption').textContent=t('One moment…','ఒక్క క్షణం…','ஒரு நிமிடம்…')
+ if(token&&saveVoice&&clip)api('record?n='+n,clip).catch(()=>{if(turn===id)msg(t('Clip not saved','రికార్డింగ్ సేవ్ కాలేదు','பதிவு சேமிக்கப்படவில்லை'))})
+ let matched=null
+ if(checkVoice&&cloud&&clip){
+  try{
+   const {text}=await api('listen',clip)
+   if(turn!==id)return
+   const phrase=normalize(text)
+   if(['pause','stop','ఆపు','ఆపండి','நிறுத்து'].includes(phrase))return pauseTalk()
+   if(['again','repeat','మళ్ళీ','మళ్లీ','மீண்டும்'].includes(phrase))return promptWord(id,true)
+   matched=phrase===normalize(card(n))||(n==='2-3'&&/^mynameis.+/.test(phrase))
+  }catch{if(turn!==id)return;msg(t('Voice check unavailable','మాటల తనిఖీ అందుబాటులో లేదు','சரிபார்க்க முடியவில்லை'))}
+ }
+ if(matched===false&&!retry)return promptWord(id,true)
+ const praiseLine=matched===true?t('Well done!','చాలా బాగుంది!','அருமை!'):t('Good effort!','మంచి ప్రయత్నం!','நல்ல முயற்சி!')
+ say([[lang,praiseLine]],()=>forward(id,true))
 }
-function advance(){if(busy)return;move(state.d,(state.c+1)%4,state.c===3)}
-async function move(d,c,complete=false){
- if(busy)return
- busy=true;silence();const old=state.d
- const next={d,c,done:[...new Set([...state.done,...(complete?[old]:[])])]}
- if(complete){next.d=Array.from({length:49},(_,i)=>(old+1+i)%49).find(i=>!next.done.includes(i))??((old+1)%49)}
- try{let result=token?await api('save',next):next;state={...next,done:result.done};started=true;praise=false;go("home");if(cloud||window.speechSynthesis)say(scriptFor(current(),false))}
- catch{msg(t('Progress not saved. Check connection and retry.','ప్రగతి సేవ్ కాలేదు. మళ్ళీ ప్రయత్నించండి.','சேமிக்கவில்லை. இணைப்பைச் சரிபார்க்கவும்.'))}finally{busy=false}
+async function forward(id,answered){
+ if(id!==turn)return
+ const {d,c,done}=state
+ const next={d:c===3?(d+1)%49:d,c:(c+1)%4,done:answered&&c===3?[...new Set([...done,d])]:done}
+ if(token){
+  try{const saved=await api('save',next);next.done=saved.done}
+  catch{if(id===turn)pauseTalk(t('Could not save. Check your connection.','సేవ్ కాలేదు. ఇంటర్నెట్ చూడండి.','சேமிக்கவில்லை. இணையத்தைச் சரிபார்க்கவும்.'));return}
+ }
+ if(id!==turn)return
+ state=next
+ if(d===48&&c===3){showWord();return pauseTalk(t('Practice complete!','సాధన పూర్తయింది!','பயிற்சி முடிந்தது!'))}
+ promptWord(id,false)
 }
+document.addEventListener?.('visibilitychange',()=>{if(document.hidden&&active)pauseTalk()})
+window.addEventListener?.('pagehide',()=>{if(active)pauseTalk()})
 let requestNo=0
 function tile(n,full){
  const [base,time]=n.split('_'),d=Number(base.split('-')[0])
@@ -328,36 +457,7 @@ async function record(n){
  const blob=new Blob(parts,{type:rec.mimeType||parts[0]?.type})
  try{if(!blob.size)throw Error();if(token){await api('record?n='+n,blob);status.textContent=t('Saved ✓','సేవ్ అయింది ✓','சேமிக்கப்பட்டது ✓');if(n==='free')loadHistory(null)}
  else status.textContent=t('Listen now • This clip is temporary','ఇప్పుడు వినండి • ఈ రికార్డింగ్ తాత్కాలికం','இப்போது கேளுங்கள் • தற்காலிகப் பதிவு')
- if(n!=='free'){
- if(audioURL)URL.revokeObjectURL(audioURL)
- const player=new Audio(audioURL=URL.createObjectURL(blob));player.controls=true;player.onplay=()=>{spoken++;abortVoice?.abort();cloudAudio?.pause();window.speechSynthesis?.cancel();app.className=''}
- el('take').replaceChildren(player)
- praise=true;el('caption').textContent=t('Great effort!','చాలా బాగా ప్రయత్నించారు!','நல்ல முயற்சி!')
- const words=['బలే! మీరు ప్రయత్నించడం చాలా బాగుంది.','చాలా మంచి ప్రయత్నం! ఇలాగే సాధన చేద్దాం.','శభాష్! మనం ఇంకొక మాట నేర్చుకుందామా?','బాగుంది! నెమ్మదిగా నేర్చుకుంటే చాలు.']
- say([[lang,t('Well done for trying! Keep practising.',words[state.c],'நல்ல முயற்சி! தொடர்ந்து பயிற்சி செய்யுங்கள்.')]])
- if(cloud){
- const check=document.createElement('button')
- check.textContent=t('Check my words','నా మాటలు చూడండి','என் சொற்களைச் சரிபார்')
- const notice=document.createElement('small')
- notice.textContent=t('Checking sends this clip to Sarvam AI.','తనిఖీ కోసం ఈ ఆడియో సరవం ఏఐకి వెళ్తుంది.','சரிபார்க்க இந்தப் பதிவு சர்வம் ஏஐக்கு அனுப்பப்படும்.')
- el('take').append(notice,check)
- check.onclick=async()=>{
-  if(busy)return
-  const s=serial
-  silence();check.disabled=true;check.textContent='…'
-  try{
-   const {text}=await api('listen',blob)
-   if(s!==serial||!check.isConnected)return
-   const normalize=x=>x.normalize('NFC').toLowerCase().replace(/[\p{P}\p{S}\s]/gu,'')
-   const match=[card(n),rows[state.d][3+2*state.c],tamil[state.d][state.c]].some(x=>normalize(x)===normalize(text))
-   notice.textContent=t('I heard: ','నాకు వినిపించింది: ','நான் கேட்டது: ')+text
-   const feedback=match?t('That matches!','అదే మాట! బాగుంది!','சரியாகப் பொருந்துகிறது!'):t('Let’s try once more.','మళ్ళీ ప్రయత్నిద్దాం.','மீண்டும் முயற்சி செய்வோம்.')
-   check.textContent=feedback
-   say([[lang,feedback],['en',card(n)]])
-  }catch{check.disabled=false;check.textContent=t('Try again','మళ్ళీ ప్రయత్నించండి','மீண்டும் முயற்சி செய்க')}
  }
- }
- }}
  catch{status.textContent=t('Not saved. Download your voice.','సేవ్ కాలేదు. డౌన్‌లోడ్ చేయండి.','சேமிக்கவில்லை. பதிவிறக்குங்கள்.');let a=document.createElement('a');a.download='practice-'+n;a.href=URL.createObjectURL(blob);a.textContent=' ↓';status.append(a)}
  finally{reset()}}
  rec.start();app.className='hearing';mic.className='mic live';mic.innerHTML='■ '+t('Stop','ఆపండి','நிறுத்து');status.textContent=time+' s'
