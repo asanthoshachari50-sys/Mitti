@@ -1,0 +1,368 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mittu • Your English friend</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#17345d;font:18px/1.45 'Trebuchet MS',Arial,sans-serif;background:#93defe}body:before{content:'';position:fixed;inset:0;z-index:-2;background:center/100% 100% url(sky.webp)}header,.row,.logo,button,.field{display:flex;align-items:center;gap:9px}header{justify-content:space-between;padding:0 4vw;height:88px}.logo{font:1000 36px/1 Arial;letter-spacing:-2px;color:#153869;text-shadow:0 2px white}.logo span{display:flex;align-items:center;gap:3px;padding:9px;background:#5342d9;border-radius:16px;box-shadow:0 3px #302e9a}.logo i{width:4px;height:20px;background:white;border-radius:8px}.logo i:first-child,.logo i:last-child{height:10px}.logo i:nth-child(3){height:25px;background:#8afaf1}button,input{font:inherit;color:inherit}button{cursor:pointer;font-weight:bold;justify-content:center;background:#fff;border:none;border-radius:24px;min-height:46px;padding:10px 18px;box-shadow:0 3px 0 #4783b538;transition:transform .2s}button:hover{transform:translateY(-2px)}button:active{transform:translateY(2px)}button:focus-visible,.field:focus-within{outline:4px solid #ffac16;outline-offset:3px}button:disabled{opacity:.6}svg{width:23px;height:23px;flex:none}.center{text-align:center}main{max-width:680px;margin:auto;padding:0 16px 35px;overflow-wrap:anywhere}.stage{min-height:calc(96svh - 100px);display:flex;align-items:center;justify-content:center;flex-direction:column}.bot,.plain{box-shadow:none;background:transparent;padding:0}.bot{width:min(360px,79vw,40svh);min-width:196px;aspect-ratio:1.09;margin:auto auto 0;perspective:700px;position:relative;border-radius:50%}.bot svg{width:100%;height:auto;overflow:visible;animation:bob 4s ease-in-out infinite;filter:drop-shadow(0 13px 14px #345fbd35)}.bot:after{content:'';position:absolute;bottom:0;width:43%;height:5%;background:#3466b44a;border-radius:50%;filter:blur(6px)}.hand,.eyes,.mouth,.twinkle{transform-box:fill-box;transform-origin:center}.hand{transform-origin:15% 90%;animation:wave 2.6s ease-in-out infinite}.eyes{animation:blink 4.8s infinite}.speaking .mouth{animation:talk .24s infinite alternate}.speaking .bot:before,.hearing .bot:before{content:'';position:absolute;inset:9%;border-radius:50%;border:5px solid white;animation:ring 1.4s infinite}.hearing .bot:before{border-color:#ff6675}.twinkle{animation:glint 2s infinite alternate}
+@keyframes bob{50%{transform:translateY(-5%) rotateY(-9deg) rotateZ(-3deg)}}@keyframes blink{0%,44%,49%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}@keyframes wave{0%,60%,100%{transform:rotate(4deg)}15%,45%{transform:rotate(-17deg)}30%{transform:rotate(10deg)}}@keyframes talk{to{transform:scaleY(.27)}}@keyframes ring{from{transform:scale(.96);opacity:.95}to{transform:scale(1.4);opacity:0}}@keyframes glint{to{transform:scale(.63) rotate(22deg)}}
+h1,h2,p{margin:0}h1{font-size:clamp(35px,5vw,54px);line-height:1.15;letter-spacing:-1.6px;font-weight:900}h1 span{color:#5237d3}p{margin:8px 0 17px;font-weight:500}html[lang=te] h1{line-height:1.45;letter-spacing:0;font-size:34px}.box{width:min(100%,442px);margin:12px auto auto}.field{border-radius:20px;background:white;min-height:60px;padding:0 19px;box-shadow:0 5px 16px #376ab31a,inset 0 -3px #dce9fa;margin-bottom:13px}.field input{min-width:0;width:100%;outline:none;border:0;font-size:19px;background:none}.field input::placeholder{color:#576986}.primary{background:linear-gradient(#7960ff,#5941e8);color:white;box-shadow:0 5px #3827ad,0 9px 15px #373fa62b;padding:15px 21px;font-size:20px;border-radius:20px}.wide{width:100%}.plain{margin:9px auto 0;font-size:16px;color:#243d78}.panel{border-radius:30px;background:#ffffffed;box-shadow:0 10px 25px #255eb41c;border:2px solid white}.pad{padding:22px}.course{margin:25px auto}.section{margin:12px auto}.wrap{flex-wrap:wrap}.row{justify-content:center}.mic{background:#ffdfde;color:#952439;margin:5px auto 10px}.live{background:#b32343;color:white}.bubble{margin-top:18px;position:relative;width:min(100%,530px);padding:23px 16px;margin-bottom:auto}.bubble:before{content:'';position:absolute;left:calc(50% - 13px);top:-14px;height:27px;width:27px;background:white;transform:rotate(45deg);border-radius:5px}.bubble p{margin:9px auto 15px}.bubble h1{font-size:clamp(31px,5vw,46px)!important}.bubble button:not(.primary,.live){background:#eaf1ff}.bubble .mic{margin:0}.bubble .row{margin-top:14px}.bubble .live{background:#b32343}.accent{font-weight:bold;color:#5034ba}.subtitle{font-size:21px;line-height:1.6}small{display:block;margin-top:12px}audio{max-width:100%}#toast{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;padding:12px 18px;background:#17345d;color:white;border-radius:15px}#toast:empty{display:none}#fallback a{display:block;color:#31237d;font-size:15px;padding:6px}.tools button{font-size:16px}
+@media(max-width:720px){body:before{background-size:146% 100%;background-position:9% center}header{height:66px;padding:0 12px}.logo{font-size:26px;gap:6px}.logo span{padding:6px;gap:2px;border-radius:11px}.logo i{width:3px}.logo i:nth-child(3){height:21px}.tools{gap:5px}.tools button{padding:9px 11px;font-size:14px;min-height:43px}.tools button svg{width:20px}.hide{display:none}.stage{min-height:calc(96svh - 74px)}.bot{width:min(71vw,35svh)}.box{margin-top:10px}.primary{font-size:18px}.bubble button{padding:12px;font-size:16px}.bubble{padding:19px 10px}.bubble .row{gap:6px}.subtitle{font-size:19px}.box p{font-size:17px}.pad{padding:15px}main{padding-bottom:20px}.plain{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
+select{padding:10px;border:none;border-radius:24px;font:inherit;font-size:16px;background:white;color:#17345d;min-height:44px}#take button{margin:10px auto}html[lang=ta] h1{letter-spacing:0;line-height:1.4;font-size:30px}@media(max-width:400px){header{padding:0 7px}select{font-size:14px;padding:5px}.logo{font-size:22px}.tools button{padding:8px}}
+</style>
+<header><div class="logo"><span><i></i><i></i><i></i><i></i><i></i></span>Mittu</div><div class="row tools" id="tools"></div></header>
+<main id="app"></main><div role="status" id="toast"></div>
+<script>
+const rows=`👋 Greetings|పలకరింపులు|Hello|నమస్కారం|Morning|ఉదయం|Good morning!|శుభోదయం!|How are you?|మీరు ఎలా ఉన్నారు?
+😊 Feelings|భావాలు|Happy|సంతోషంగా|Fine|బాగానే|I am fine.|నేను బాగున్నాను.|I am happy.|నేను సంతోషంగా ఉన్నాను.
+🙋 Names|పేర్లు|Name|పేరు|My|నా|What is your name?|మీ పేరు ఏమిటి?|My name is Ravi.|నా పేరు రవి.
+🏡 My village|నా గ్రామం|Village|గ్రామం|Here|ఇక్కడ|I live here.|నేను ఇక్కడ ఉంటాను.|This is my village.|ఇది నా గ్రామం.
+🙏 Good manners|మర్యాద|Please|దయచేసి|Sorry|క్షమించండి|Thank you.|ధన్యవాదాలు.|Please sit down.|దయచేసి కూర్చోండి.
+👍 Yes or no|అవునా కాదా|Yes|అవును|No|కాదు|Are you ready?|మీరు సిద్ధంగా ఉన్నారా?|Yes, I am ready.|అవును, నేను సిద్ధంగా ఉన్నాను.
+🌙 Saying goodbye|వీడ్కోలు|Tomorrow|రేపు|Night|రాత్రి|See you tomorrow.|రేపు కలుద్దాం.|Good night!|శుభరాత్రి!
+👪 Parents|తల్లిదండ్రులు|Mother|అమ్మ|Father|నాన్న|This is my mother.|ఈమె మా అమ్మ.|That is my father.|ఆయన మా నాన్న.
+🧑‍🤝‍🧑 Siblings|తోబుట్టువులు|Older sister|అక్క|Older brother|అన్న|My sister is here.|మా అక్క ఇక్కడ ఉంది.|My brother is at home.|మా అన్న ఇంట్లో ఉన్నాడు.
+🏠 At home|ఇంట్లో|House|ఇల్లు|Room|గది|This is our house.|ఇది మా ఇల్లు.|Where is your room?|మీ గది ఎక్కడ ఉంది?
+🚪 Doors|తలుపులు|Open|తెరవండి|Close|మూయండి|Open the door.|తలుపు తెరవండి.|Close the window.|కిటికీ మూయండి.
+🪑 Furniture|ఇంటి సామాను|Chair|కుర్చీ|Table|బల్ల|Sit on the chair.|కుర్చీలో కూర్చోండి.|It is on the table.|అది బల్ల మీద ఉంది.
+🧹 Helping|సహాయం|Clean|శుభ్రం చేయండి|Help|సహాయం|Can I help you?|నేను మీకు సహాయం చేయనా?|Let us clean the room.|గదిని శుభ్రం చేద్దాం.
+🫶 Friends|స్నేహితులు|Friend|స్నేహితుడు|Together|కలిసి|He is my friend.|అతను నా స్నేహితుడు.|Let us play together.|మనం కలిసి ఆడుకుందాం.
+💧 Drinks|పానీయాలు|Water|నీరు|Milk|పాలు|I am thirsty.|నాకు దాహంగా ఉంది.|May I have some water?|కొంచెం నీళ్లు ఇస్తారా?
+🍚 Meals|భోజనం|Rice|అన్నం|Curry|కూర|I am hungry.|నాకు ఆకలిగా ఉంది.|I eat rice and curry.|నేను అన్నం, కూర తింటాను.
+🥭 Fruit|పండ్లు|Mango|మామిడి పండు|Banana|అరటిపండు|I like mangoes.|నాకు మామిడి పండ్లు ఇష్టం.|Do you want a banana?|మీకు అరటిపండు కావాలా?
+🍅 Vegetables|కూరగాయలు|Tomato|టమాటా|Onion|ఉల్లిపాయ|Wash the tomatoes.|టమాటాలు కడగండి.|Cut the onion.|ఉల్లిపాయ కోయండి.
+☕ Tea time|టీ సమయం|Hot|వేడిగా|Cold|చల్లగా|The tea is hot.|టీ వేడిగా ఉంది.|The milk is cold.|పాలు చల్లగా ఉన్నాయి.
+🥄 Kitchen|వంటగది|Plate|పళ్ళెం|Spoon|చెంచా|Bring a plate.|ఒక పళ్ళెం తీసుకురండి.|I need a spoon.|నాకు ఒక చెంచా కావాలి.
+🍲 Sharing food|ఆహారం పంచుకోవడం|More|ఇంకా|Enough|చాలు|Would you like some more?|ఇంకాస్త కావాలా?|That is enough, thank you.|అది చాలు, ధన్యవాదాలు.
+☀️ Wake up|మేలుకోవడం|Early|త్వరగా|Bed|మంచం|I wake up early.|నేను త్వరగా నిద్ర లేస్తాను.|I make my bed.|నేను నా మంచం సర్దుతాను.
+🧼 Washing|శుభ్రత|Soap|సబ్బు|Hands|చేతులు|Wash your hands.|మీ చేతులు కడుక్కోండి.|Use soap.|సబ్బు వాడండి.
+🕘 Time|సమయం|Now|ఇప్పుడు|Later|తర్వాత|What time is it?|ఇప్పుడు సమయం ఎంత?|It is nine o'clock.|ఇప్పుడు తొమ్మిది గంటలు.
+📖 Reading|చదవడం|Book|పుస్తకం|Page|పేజీ|Open your book.|మీ పుస్తకం తెరవండి.|Read this page.|ఈ పేజీ చదవండి.
+✏️ Writing|రాయడం|Pen|కలం|Paper|కాగితం|May I borrow your pen?|మీ కలం కాసేపు ఇస్తారా?|Write your name here.|ఇక్కడ మీ పేరు రాయండి.
+🌾 Work|పని|Farm|వ్యవసాయ క్షేత్రం|Work|పని|I work on a farm.|నేను పొలంలో పని చేస్తాను.|My work is done.|నా పని అయిపోయింది.
+😴 Evening|సాయంత్రం|Rest|విశ్రాంతి|Sleep|నిద్ర|I am tired.|నాకు అలసటగా ఉంది.|I need some rest.|నాకు కొంచెం విశ్రాంతి కావాలి.
+🔢 Counting|లెక్కించడం|One|ఒకటి|Two|రెండు|I have three bags.|నా దగ్గర మూడు సంచులు ఉన్నాయి.|Give me four lemons.|నాకు నాలుగు నిమ్మకాయలు ఇవ్వండి.
+🛒 Shopping|కొనుగోలు|Shop|దుకాణం|Bag|సంచి|Is the shop open?|దుకాణం తెరిచి ఉందా?|I brought a bag.|నేను సంచి తెచ్చాను.
+💰 Prices|ధరలు|Price|ధర|Rupee|రూపాయి|How much is this?|ఇది ఎంత?|It costs ten rupees.|దీని ధర పది రూపాయలు.
+⚖️ Weights|బరువులు|Kilo|కిలో|Half|సగం|I need a kilo of rice.|నాకు కిలో బియ్యం కావాలి.|Half a kilo is enough.|అర కిలో చాలు.
+🎨 Colours|రంగులు|Red|ఎరుపు|Green|ఆకుపచ్చ|I like the red one.|నాకు ఎర్రది ఇష్టం.|The bag is green.|సంచి ఆకుపచ్చగా ఉంది.
+👕 Sizes|పరిమాణాలు|Big|పెద్ద|Small|చిన్న|This shirt is too big.|ఈ చొక్కా చాలా పెద్దగా ఉంది.|Do you have a smaller one?|ఇంకాస్త చిన్నది ఉందా?
+🧾 Paying|చెల్లింపు|Money|డబ్బు|Change|చిల్లర|Here is the money.|ఇదిగో డబ్బు.|Please give me the bill.|దయచేసి బిల్లు ఇవ్వండి.
+🚶 Directions|దారులు|Left|ఎడమ|Right|కుడి|Turn left here.|ఇక్కడ ఎడమవైపు తిరగండి.|Turn right there.|అక్కడ కుడివైపు తిరగండి.
+🗺️ Finding places|చోట్లను వెతకడం|Near|దగ్గర|Far|దూరం|Is it far from here?|ఇక్కడి నుంచి దూరమా?|It is near the school.|అది బడికి దగ్గరలో ఉంది.
+🚌 Bus travel|బస్సు ప్రయాణం|Bus|బస్సు|Stop|ఆగండి|Where is the bus stop?|బస్సు స్టాప్ ఎక్కడ ఉంది?|Please stop here.|దయచేసి ఇక్కడ ఆపండి.
+🎫 Tickets|టికెట్లు|Ticket|టికెట్|Town|పట్టణం|Does this bus go to town?|ఈ బస్సు పట్టణానికి వెళ్తుందా?|One ticket, please.|ఒక టికెట్ ఇవ్వండి.
+🏫 School|పాఠశాల|Teacher|ఉపాధ్యాయులు|Student|విద్యార్థి|May I come in?|నేను లోపలికి రావచ్చా?|I am a student.|నేను విద్యార్థిని.
+🌧️ Weather|వాతావరణం|Rain|వర్షం|Umbrella|గొడుగు|It is raining.|వర్షం పడుతోంది.|Take an umbrella.|గొడుగు తీసుకెళ్లండి.
+📞 Phone calls|ఫోన్ సంభాషణలు|Call|ఫోన్ చేయండి|Hear|వినడం|Can you hear me?|నా మాట వినిపిస్తోందా?|Please call me later.|దయచేసి నాకు తర్వాత ఫోన్ చేయండి.
+🩺 At the clinic|ఆసుపత్రిలో|Doctor|వైద్యులు|Fever|జ్వరం|I have a fever.|నాకు జ్వరం ఉంది.|I need to see a doctor.|నేను డాక్టర్‌ని కలవాలి.
+🆘 Asking for help|సహాయం అడగడం|Lost|దారి తప్పిన|Safe|సురక్షితంగా|I am lost.|నేను దారి తప్పాను.|Could you help me?|మీరు నాకు సహాయం చేయగలరా?
+🐢 Speak slowly|నెమ్మదిగా మాట్లాడండి|Slowly|నెమ్మదిగా|Again|మళ్ళీ|Please speak slowly.|దయచేసి నెమ్మదిగా మాట్లాడండి.|Please say that again.|దయచేసి అది మళ్ళీ చెప్పండి.
+💬 Understanding|అర్థం చేసుకోవడం|Meaning|అర్థం|Word|పదం|I do not understand.|నాకు అర్థం కావడం లేదు.|What does this word mean?|ఈ పదానికి అర్థం ఏమిటి?
+🌻 Invitations|ఆహ్వానాలు|Come|రండి|Visit|సందర్శించండి|Please come to our home.|మా ఇంటికి రండి.|When can you come?|మీరు ఎప్పుడు రాగలరు?
+🤝 Meeting someone|పరిచయం|Meet|కలవడం|From|నుంచి|Where are you from?|మీరు ఎక్కడి నుంచి వచ్చారు?|Nice to meet you.|మిమ్మల్ని కలవడం సంతోషంగా ఉంది.
+🏆 Speaking English|ఇంగ్లీష్ మాట్లాడటం|Learn|నేర్చుకోవడం|Speak|మాట్లాడటం|I am learning English.|నేను ఇంగ్లీష్ నేర్చుకుంటున్నాను.|I can speak a little English!|నేను కొంచెం ఇంగ్లీష్ మాట్లాడగలను!`.split('\n').map(x=>x.split('|'))
+const tamil=`வணக்கம்|காலை|காலை வணக்கம்!|நீங்கள் எப்படி இருக்கிறீர்கள்?
+மகிழ்ச்சியாக|நன்றாக|நான் நன்றாக இருக்கிறேன்.|நான் மகிழ்ச்சியாக இருக்கிறேன்.
+பெயர்|என்|உங்கள் பெயர் என்ன?|என் பெயர் ரவி.
+கிராமம்|இங்கே|நான் இங்கே வசிக்கிறேன்.|இது என் கிராமம்.
+தயவுசெய்து|மன்னிக்கவும்|நன்றி.|தயவுசெய்து உட்காருங்கள்.
+ஆம்|இல்லை|நீங்கள் தயாரா?|ஆம், நான் தயார்.
+நாளை|இரவு|நாளை சந்திப்போம்.|இனிய இரவு!
+அம்மா|அப்பா|இவர் என் அம்மா.|அவர் என் அப்பா.
+அக்கா|அண்ணன்|என் அக்கா இங்கே இருக்கிறார்.|என் அண்ணன் வீட்டில் இருக்கிறார்.
+வீடு|அறை|இது எங்கள் வீடு.|உங்கள் அறை எங்கே?
+திறக்கவும்|மூடவும்|கதவைத் திறக்கவும்.|ஜன்னலை மூடவும்.
+நாற்காலி|மேசை|நாற்காலியில் உட்காருங்கள்.|அது மேசை மேல் இருக்கிறது.
+சுத்தம் செய்யுங்கள்|உதவி|நான் உங்களுக்கு உதவலாமா?|அறையைச் சுத்தம் செய்வோம்.
+நண்பர்|ஒன்றாக|அவர் என் நண்பர்.|ஒன்றாக விளையாடலாம்.
+தண்ணீர்|பால்|எனக்குத் தாகமாக இருக்கிறது.|கொஞ்சம் தண்ணீர் தர முடியுமா?
+சாதம்|கறி|எனக்குப் பசிக்கிறது.|நான் சாதமும் கறியும் சாப்பிடுகிறேன்.
+மாம்பழம்|வாழைப்பழம்|எனக்கு மாம்பழம் பிடிக்கும்.|உங்களுக்கு வாழைப்பழம் வேண்டுமா?
+தக்காளி|வெங்காயம்|தக்காளிகளைக் கழுவுங்கள்.|வெங்காயத்தை நறுக்குங்கள்.
+சூடாக|குளிராக|தேநீர் சூடாக இருக்கிறது.|பால் குளிராக இருக்கிறது.
+தட்டு|கரண்டி|ஒரு தட்டு கொண்டு வாருங்கள்.|எனக்கு ஒரு கரண்டி வேண்டும்.
+இன்னும்|போதும்|இன்னும் கொஞ்சம் வேண்டுமா?|இது போதும், நன்றி.
+சீக்கிரம்|படுக்கை|நான் சீக்கிரம் எழுவேன்.|நான் என் படுக்கையைச் சரி செய்கிறேன்.
+சோப்பு|கைகள்|கைகளைக் கழுவுங்கள்.|சோப்பு பயன்படுத்துங்கள்.
+இப்போது|பிறகு|இப்போது மணி என்ன?|மணி ஒன்பது.
+புத்தகம்|பக்கம்|உங்கள் புத்தகத்தைத் திறக்கவும்.|இந்தப் பக்கத்தைப் படியுங்கள்.
+பேனா|காகிதம்|உங்கள் பேனாவைச் சிறிது நேரம் தர முடியுமா?|இங்கே உங்கள் பெயரை எழுதுங்கள்.
+பண்ணை|வேலை|நான் பண்ணையில் வேலை செய்கிறேன்.|என் வேலை முடிந்தது.
+ஓய்வு|தூக்கம்|நான் சோர்வாக இருக்கிறேன்.|எனக்குக் கொஞ்சம் ஓய்வு வேண்டும்.
+ஒன்று|இரண்டு|என்னிடம் மூன்று பைகள் உள்ளன.|நான்கு எலுமிச்சை பழங்கள் கொடுங்கள்.
+கடை|பை|கடை திறந்திருக்கிறதா?|நான் ஒரு பை கொண்டு வந்தேன்.
+விலை|ரூபாய்|இது எவ்வளவு?|இதன் விலை பத்து ரூபாய்.
+கிலோ|பாதி|எனக்கு ஒரு கிலோ அரிசி வேண்டும்.|அரை கிலோ போதும்.
+சிவப்பு|பச்சை|எனக்குச் சிவப்பு நிறத்தில் இருப்பது பிடிக்கும்.|பை பச்சை நிறத்தில் இருக்கிறது.
+பெரிய|சிறிய|இந்தச் சட்டை மிகவும் பெரியதாக இருக்கிறது.|இன்னும் சிறியது இருக்கிறதா?
+பணம்|சில்லறை|இதோ பணம்.|தயவுசெய்து ரசீது கொடுங்கள்.
+இடது|வலது|இங்கே இடதுபுறம் திரும்புங்கள்.|அங்கே வலதுபுறம் திரும்புங்கள்.
+அருகில்|தூரம்|இங்கிருந்து தூரமா?|அது பள்ளிக்கு அருகில் இருக்கிறது.
+பேருந்து|நிறுத்துங்கள்|பேருந்து நிறுத்தம் எங்கே?|தயவுசெய்து இங்கே நிறுத்துங்கள்.
+பயணச்சீட்டு|நகரம்|இந்தப் பேருந்து நகரத்திற்குச் செல்லுமா?|ஒரு பயணச்சீட்டு கொடுங்கள்.
+ஆசிரியர்|மாணவர்|நான் உள்ளே வரலாமா?|நான் ஒரு மாணவர்.
+மழை|குடை|மழை பெய்கிறது.|ஒரு குடை எடுத்துச் செல்லுங்கள்.
+அழைக்கவும்|கேட்பது|நான் பேசுவது கேட்கிறதா?|தயவுசெய்து பிறகு அழைக்கவும்.
+மருத்துவர்|காய்ச்சல்|எனக்குக் காய்ச்சல் இருக்கிறது.|நான் மருத்துவரைப் பார்க்க வேண்டும்.
+வழி தவறிய|பாதுகாப்பாக|நான் வழி தவறிவிட்டேன்.|எனக்கு உதவ முடியுமா?
+மெதுவாக|மீண்டும்|தயவுசெய்து மெதுவாகப் பேசுங்கள்.|தயவுசெய்து மீண்டும் சொல்லுங்கள்.
+பொருள்|சொல்|எனக்குப் புரியவில்லை.|இந்தச் சொல்லுக்கு என்ன பொருள்?
+வாருங்கள்|சென்று பாருங்கள்|எங்கள் வீட்டிற்கு வாருங்கள்.|உங்களால் எப்போது வர முடியும்?
+சந்திப்பது|இருந்து|நீங்கள் எந்த ஊரைச் சேர்ந்தவர்?|உங்களைச் சந்தித்ததில் மகிழ்ச்சி.
+கற்றுக்கொள்வது|பேசுவது|நான் ஆங்கிலம் கற்றுக்கொள்கிறேன்.|என்னால் கொஞ்சம் ஆங்கிலம் பேச முடியும்!`.split('\n').map(x=>x.split('|'))
+const icons={globe:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20',user:'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21q0-8 8-8t8 8',lock:'M5 10h14v11H5zM8 10V6a4 4 0 0 1 8 0v4M12 15v2',eye:'M2 12Q12 -4 22 12 12 28 2 12M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',next:'M3 12h18m-7-7 7 7-7 7',sound:'M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q6 7 0 14',mic:'M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 10v1a7 7 0 0 0 14 0v-1M12 18v4',book:'M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5Q16 3 12 6v15',exit:'M10 3H3v18h7M9 12h13l-5-5m5 5-5 5',down:'M5 9l7 7 7-7'}
+const I=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>',el=id=>document.getElementById(id),app=el('app')
+let token='',person='',state,screen='entry',timer,rec,busy=false,audioURL,serial=0
+let lang='te',cloud=false,accounts=true,cloudAudio,abortVoice
+const t=(en,tel,tam)=>lang==='ta'?(tam||en):lang==='te'?tel:en
+if(typeof fetch==='function')fetch('/api?action=config').then(r=>r.json()).then(x=>{cloud=x.voice;accounts=x.accounts}).catch(()=>{})
+function msg(s){clearTimeout(timer);el('toast').textContent=s;timer=setTimeout(()=>el('toast').textContent='',5000)}
+async function api(path,data,key=token){
+ const r=await fetch('/api?action='+path.replace('?','&'),{method:'POST',headers:{'x-sprout':'1','x-key':key},body:data instanceof Blob?data:JSON.stringify(data||{})})
+ if(!r.ok)throw Error(r.status)
+ return path.startsWith('clip')?r.blob():r.json()
+}
+const robot=()=>`<button class="bot" aria-label="${t('Tap Mittu to listen','మిట్టుని తాకి వినండి','கேட்க மிட்டுவைத் தொடுங்கள்')}" onclick="tap()"><svg viewBox="0 0 360 330" aria-hidden="true">
+<defs>
+<radialGradient id="shell" cx=".34" cy=".22" r=".8"><stop stop-color="#fff"/><stop offset=".56" stop-color="#fffafa"/><stop offset=".85" stop-color="#c9defc"/><stop offset="1" stop-color="#8ca5dc"/></radialGradient>
+<radialGradient id="blue" cx=".32" cy=".17" r=".83"><stop stop-color="#d6caff"/><stop offset=".35" stop-color="#9780ff"/><stop offset=".78" stop-color="#6149dc"/><stop offset="1" stop-color="#39238e"/></radialGradient>
+<linearGradient id="glass" x2=".23" y2="1"><stop stop-color="#52598e"/><stop offset=".33" stop-color="#192347"/><stop offset=".78" stop-color="#091531"/><stop offset="1" stop-color="#233564"/></linearGradient>
+<radialGradient id="gold" cx=".3" cy=".2" r=".8"><stop stop-color="#ffffb3"/><stop offset=".52" stop-color="#ffcf33"/><stop offset="1" stop-color="#ff8c14"/></radialGradient>
+<path id="star" d="M0-20Q3-3 17 0Q3 3 0 20Q-3 3-17 0Q-3-3 0-20"/>
+</defs>
+<g fill="url(#gold)"><g transform="translate(39 88)"><use class="twinkle" href="#star"/></g><g transform="translate(305 44) scale(.82)"><use class="twinkle" href="#star"/></g></g>
+<g fill="white"><use href="#star" transform="translate(75 47) scale(.5)"/><use href="#star" transform="translate(314 275) scale(.7)"/><circle cx="52" cy="246" r="5"/><circle cx="331" cy="113" r="5"/></g>
+<path d="M180 65V30" stroke="#5145bb" stroke-width="11"/><circle cx="180" cy="23" r="17" fill="url(#gold)"/>
+<g fill="url(#shell)"><ellipse cx="100" cy="248" rx="20" ry="40" transform="rotate(34 100 248)"/><g class="hand"><ellipse cx="272" cy="217" rx="21" ry="42" transform="rotate(39 272 217)"/></g><path d="M117 230Q126 185 180 190Q240 185 244 234Q233 303 180 305Q123 300 117 230"/></g>
+<ellipse cx="180" cy="225" rx="54" ry="15" fill="#8c97c4" opacity=".5"/>
+<path d="M180 277C132 247 173 235 180 250C194 232 221 252 180 277" fill="#ff547a"/>
+<g fill="url(#blue)"><rect x="45" y="106" width="52" height="82" rx="26"/><rect x="263" y="106" width="52" height="82" rx="26"/></g>
+<path fill="url(#shell)" d="M65 145Q62 43 180 44Q298 43 295 145Q293 226 180 223Q66 226 65 145"/>
+<path fill="url(#glass)" stroke="#b9cae9" stroke-width="4" d="M84 144Q86 76 180 78Q276 76 276 144Q278 202 180 201Q82 203 84 144"/>
+<path d="M108 111Q141 80 208 91" stroke="white" stroke-opacity=".17" stroke-width="6" stroke-linecap="round" fill="none"/>
+<g class="eyes" fill="#62faff" style="filter:drop-shadow(0 0 6px #00c3fe)"><rect x="125" y="118" width="22" height="40" rx="11"/><rect x="213" y="118" width="22" height="40" rx="11"/><g fill="white"><circle cx="133" cy="126" r="5"/><circle cx="221" cy="126" r="5"/></g></g>
+<g fill="#ff849c"><ellipse cx="119" cy="163" rx="12" ry="6"/><ellipse cx="241" cy="163" rx="12" ry="6"/></g>
+<g class="mouth"><path d="M161 158Q180 164 199 158C196 186 164 186 161 158" fill="#67efff"/><path d="M169 173Q180 164 191 173Q180 182 169 173" fill="#fb7f9f"/></g></svg></button>`
+let mode='quick',intro=true,spoken=0,utterance,started=false,slow=false,praise=false
+const current=()=>state.d+'-'+state.c
+const card=(n,tel=false)=>{const [d,c]=n.split('-').map(Number);return tel&&lang==='ta'?tamil[d][c]:rows[d][2+c*2+Number(tel)]}
+function silence(){
+ spoken++;abortVoice?.abort();cloudAudio?.pause();window.speechSynthesis?.cancel();app.className=''
+ document.querySelectorAll?.('audio').forEach(a=>a.pause())
+}
+window.speechSynthesis?.getVoices()
+function render(){
+ serial++;silence();if(audioURL)URL.revokeObjectURL(audioURL)
+ document.documentElement.lang=lang
+ el('tools').innerHTML=`<select aria-label="Language" onchange="language(this.value)"><option value="te" ${lang==='te'?'selected':''}>తెలుగు</option><option value="ta" ${lang==='ta'?'selected':''}>தமிழ்</option><option value="en" ${lang==='en'?'selected':''}>English</option></select>`+(token&&screen!=='library'?`<button aria-label="My recordings" onclick="if(!busy)go('library')">${I('mic')}<span class="hide">${t('My recordings','నా రికార్డులు','என் பதிவுகள்')}</span></button>`:'')+(person?`<button aria-label="Sign out" onclick="logout()">${I('exit')}</button>`:'')
+ if(screen==='entry')entry();else if(screen==='library')library();else tutor()
+}
+function language(value){if(busy){document.querySelector('select').value=lang;return}const a=el('username')?.value,b=el('pw')?.value;lang=value||'te';render();if(screen==='entry'){el('username').value=a||'';if(b)el('pw').value=b}}
+function change(m){if(busy)return;if(m!=='quick'&&!accounts)return msg(t('Storage is not connected. Use quick practice.','ప్రస్తుతం పేరు మాత్రమే రాసి సాధన చేయండి.','இப்போது பெயரை மட்டும் எழுதி பயிற்சி செய்யுங்கள்.'));let a=el('username')?.value||person;mode=m;person='';go('entry');el('username').value=a}
+function entry(){
+ const quick=mode==='quick',login=mode==='login'
+ app.innerHTML=`<div class="stage center">${robot()}<form class="box"><h1>${quick?t('Hi, I’m <span>Mittu!</span>','హాయ్, నేను <span>మిట్టు!</span>','வணக்கம், நான் <span>மிட்டு!</span>'):login?t('Welcome back!','మళ్ళీ స్వాగతం!','மீண்டும் வரவேற்கிறோம்!'):t('Save my practice','నా సాధనను సేవ్ చేయండి','பயிற்சியைச் சேமி')}</h1>
+ <p>${quick?t('Let’s speak English together!','కలిసి ఇంగ్లీష్ మాట్లాడదాం!','சேர்ந்து ஆங்கிலம் பேசலாம்!'):t('Keep your voice and progress private.','మీ గొంతు, సాధన మీకు మాత్రమే కనిపిస్తాయి.','உங்கள் குரல் பதிவுகளையும் முன்னேற்றத்தையும் சேமிக்கவும்.')}</p>
+ <div class="field">${I('user')}<input aria-label="Your name" id="username" maxlength="42" required placeholder="${t('Your name • మీ పేరు','మీ పేరు','உங்கள் பெயர்')}" autocomplete="username"></div>
+ ${quick?'':`<div class="field">${I('lock')}<input id="pw" type="password" aria-label="Password" required minlength="6" maxlength="128" autocomplete="${login?'current':'new'}-password" placeholder="${login?t('Password','పాస్‌వర్డ్','கடவுச்சொல்'):t('New password • 6+ characters','పాస్‌వర్డ్ • కనీసం 6 అక్షరాలు','கடவுச்சொல் • 6 எழுத்துகள்')}"><button class="plain" type="button" aria-label="Show password" onclick="let p=el('pw');p.type=p.type==='password'?'text':'password'">${I('eye')}</button></div>`}
+ <button class="primary wide" id="submit">${quick?t('Talk to Mittu','మిట్టుతో మాట్లాడండి','மிட்டுவுடன் பேசுங்கள்'):login?t('Log in','లాగిన్','உள்நுழைக'):t('Create account','ఖాతా తెరవండి','கணக்கு தொடங்குங்கள்')} ${I('next')}</button>
+ <div class="row">${['quick','login','join'].filter(m=>m!==mode).map(m=>`<button class="plain" type="button" onclick="change('${m}')">${m==='quick'?t('Try first','ముందు ప్రయత్నించండి','முயன்று பாருங்கள்'):m==='login'?t('Log in','లాగిన్','உள்நுழைக'):t('Create account','ఖాతా తెరవండి','கணக்கு தொடங்குங்கள்')}</button>`).join('')}</div>
+ <button type="button" class="plain" onclick="tap()">${I('sound')} ${t('Listen to instructions','తెలుగులో వినండి','தமிழில் கேளுங்கள்')}</button><div id="fallback"></div></form></div>`
+ app.querySelector('form').onsubmit=async e=>{
+ e.preventDefault();if(busy)return
+ const name=el('username').value.trim();if(!name)return msg(t('Enter your name','పేరు రాయండి','உங்கள் பெயரை எழுதுங்கள்'))
+ busy=true;el('submit').disabled=true
+ try{
+ const res=quick?{token:'',state:{d:0,c:0,done:[]}}:await api(mode,{name,password:el('pw').value})
+ token=res.token;state=res.state;person=name;intro=true;started=false;praise=false;go('home')
+ }catch(e){msg(e.message==='409'?t('Name taken. Add initials or log in.','ఈ పేరు ఇప్పటికే ఉంది. ఇంటి పేరు జోడించండి.','பெயர் பயன்பாட்டில் உள்ளது. முதலெழுத்தைச் சேர்க்கவும்.'):e.message==='401'?t('Check your name and password','పేరు, పాస్‌వర్డ్ చూడండి','பெயரையும் கடவுச்சொல்லையும் சரிபார்க்கவும்'):e.message==='429'?t('Try again in five minutes','ఐదు నిమిషాల తర్వాత ప్రయత్నించండి','ஐந்து நிமிடங்களில் மீண்டும் முயலுங்கள்'):t('Please check your connection','ఇంటర్నెట్ కనెక్షన్ చూడండి','இணைய இணைப்பைச் சரிபார்க்கவும்'));el('submit').disabled=false}
+ finally{busy=false}
+ }
+}
+function go(s){screen=s;render();scrollTo(0,0)}
+function logout(){if(busy)return;mode=token?'login':'quick';if(token)api('logout').catch(()=>{});token='';person='';state=null;go('entry')}
+const explanations={
+ '0-0':'ఎవరినైనా కలిసినప్పుడు ఇలా పలకరించవచ్చు.',
+ '0-1':'నిద్ర లేచే వేళను ఉదయం అంటాం.',
+ '0-2':'ఉదయం మీ టీచర్‌ని కలిస్తే ఇలా చెప్పండి.',
+ '0-3':'ఒకరి క్షేమం తెలుసుకోవడానికి ఇలా అడుగుతాం.',
+ '2-3':'రవి బదులు మీ పేరు చెప్పండి.',
+ '14-3':'దాహం వేసినప్పుడు మర్యాదగా ఇలా అడగవచ్చు.',
+ '42-2':'డాక్టర్‌కి జ్వరం గురించి ఇలా చెప్పవచ్చు.'
+}
+function scriptFor(n,first){
+ const en=card(n),meaning=card(n,true),items=[]
+ if(first)items.push([lang,t('Hello! I am Mittu. Listen first, then speak with me.','నమస్కారం! నేను మీ మిట్టుని. నేను చెబుతాను. మీరు నెమ్మదిగా నా వెంట చెప్పండి.','வணக்கம்! நான் மிட்டு. முதலில் கேளுங்கள். பிறகு என்னுடன் மெதுவாகச் சொல்லுங்கள்.')])
+ items.push(['en',en])
+ if(lang==='ta')items.push(['ta','இதன் பொருள், '+meaning+' '+(n==='0-0'?'ஒருவரைச் சந்திக்கும் போது இப்படிச் சொல்லலாம். ':'')+'இப்போது நீங்களும் சொல்லுங்கள்.'])
+ else if(lang==='te')items.push(['te','అంటే, '+meaning+' '+(explanations[n]||'')+' ఇప్పుడు మీరు కూడా ఒకసారి'])
+ else items.push(['en','Now you try. Say it slowly.'])
+ items.push(['en',en])
+ if(lang==='te')items.push(['te','అని అనండి.'])
+ return items
+}
+const cache=new Map()
+async function cloudSpeak(lang,text,id,next,fallback){
+ const k=lang+text
+ try{
+  if(!cache.has(k)){
+   abortVoice=new AbortController()
+   const stop=abortVoice,timer=setTimeout(()=>stop.abort(),6500)
+   try{
+    const r=await fetch('/api?action=speech',{method:'POST',headers:{'x-sprout':'1'},body:JSON.stringify({lang,text}),signal:stop.signal})
+    if(!r.ok)throw Error()
+    const data=await r.blob()
+    if(id!==spoken)return
+    if(cache.size>=20){const old=cache.keys().next().value;URL.revokeObjectURL(cache.get(old));cache.delete(old)}
+    cache.set(k,URL.createObjectURL(data))
+   }finally{clearTimeout(timer)}
+  }
+  if(id!==spoken)return
+  const a=cloudAudio=new Audio(cache.get(k));a.playbackRate=slow?.78:1
+  a.onended=next
+  a.onplaying=()=>{if(id===spoken)app.className='speaking'}
+  let failed=false
+  const bad=()=>{if(!failed&&id===spoken){failed=true;fallback()}}
+  a.onerror=bad;await a.play().catch(bad)
+ }catch{if(id===spoken)fallback()}
+}
+function say(lines){
+ silence();const id=spoken,synth=window.speechSynthesis,box=el('fallback'),caption=el('caption')
+ if(box)box.innerHTML=''
+ let missing=false
+ const full=lines.filter(x=>x[1]!==person).map(x=>x[1]).join(' ')
+ function unavailable(lang,line){
+ if(missing||!box||line===person)return;missing=true
+ box.textContent=full;box.insertAdjacentHTML('beforeend','<a target="_blank" rel="noopener noreferrer" href="https://translate.google.com/?sl='+lang+'&tl='+(lang==='te'?'en':'te')+'&text='+encodeURIComponent(line)+'&op=translate">'+t('Voice unavailable · Listen in Translate ↗','గొంతు అందుబాటులో లేదు · ట్రాన్స్‌లేట్‌లో వినండి ↗','குரல் கிடைக்கவில்லை · மொழிபெயர்ப்பில் கேளுங்கள் ↗')+'</a>')
+ }
+ function next(){
+ if(id!==spoken)return
+ if(!lines.length){app.className='';if(caption)caption.textContent=praise?t('Great effort!','చాలా బాగా ప్రయత్నించారు!','நல்ல முயற்சி!'):t('Your turn! Say it aloud.','మీ వంతు! ఒకసారి చెప్పండి.','உங்கள் முறை! சொல்லுங்கள்.');return}
+ const [lang,line]=lines.shift()
+ if(caption)caption.textContent=line
+ const skip=()=>{unavailable(lang,line);app.className='';setTimeout(next,Math.min(7500,Math.max(1250,line.length*72)))}
+ if(cloud)return cloudSpeak(lang,line,id,next,local)
+ local()
+ function local(){
+ if(!synth)return skip()
+ const voices=synth.getVoices(),options=voices.filter(x=>x.lang.toLowerCase().split(/[-_]/)[0]===lang)
+ const voice=options.find(x=>x.lang.replace('_','-')===lang+'-IN')||options[0]
+ if(!voice&&voices.length&&!/Android/.test(navigator.userAgent))return skip()
+ let u=utterance=new SpeechSynthesisUtterance(line)
+ if(voice)u.voice=voice
+ u.lang=lang+'-IN';u.rate=(slow?.68:lang!=='en'?.94:.81);u.pitch=1.09
+ u.onstart=()=>{if(id===spoken)app.className='speaking'}
+ u.onend=next;u.onerror=()=>{if(id===spoken)skip()}
+ synth.speak(u)
+ }
+ }
+ next()
+}
+function tap(){
+ if(busy)return
+ if(screen==='entry')return say([[lang,mode==='quick'?t('Type your name and tap the purple button.','మీ పేరు రాసి ఊదా రంగు బటన్ నొక్కండి.','உங்கள் பெயரை எழுதி ஊதா நிறப் பொத்தானை அழுத்துங்கள்.'):t('Enter your name and password.','మీ పేరు, పాస్‌వర్డ్ రాయండి.','உங்கள் பெயரையும் கடவுச்சொல்லையும் எழுதுங்கள்.')]])
+ const first=intro;intro=false;praise=false
+ if(!started){started=true;tutor()}
+ say(scriptFor(current(),first))
+}
+function tutor(){
+ const n=current()
+ app.innerHTML=`<div class="stage center">${robot()}<section class="bubble panel">
+ ${!started?`<h1 id="hello"></h1><p>${t('Tap me to start speaking.','మాట్లాడటానికి నన్ను తాకండి.','பேச என்னைத் தொடுங்கள்.')}</p><button class="primary" style="margin:auto" onclick="tap()">${I('sound')} ${t('Tap to talk','నన్ను తాకండి','பேசத் தொடுங்கள்')}</button>`:
+ `<div class="accent" id="caption" aria-live="polite">${praise?t('Great effort!','చాలా బాగా ప్రయత్నించారు!','நல்ல முயற்சி!'):t('Listen and repeat','విని చెప్పండి','கேட்டுச் சொல்லுங்கள்')}</div>
+ <h1 lang="en">${card(n)}</h1>${lang==='en'?'':'<div class="subtitle" lang="'+lang+'">'+card(n,true)+'</div>'}
+ <div class="row wrap"><button onclick="tap()">${I('sound')}${t('Again','మళ్ళీ','மீண்டும்')}</button><button onclick="if(!busy){slow=!slow;tutor();tap()}">${slow?t('Normal speed','మామూలుగా','இயல்பான வேகம்'):t('Slower','నెమ్మదిగా','மெதுவாக')}</button></div>
+ <div class="row wrap"><button class="mic" id="mic" onclick="record('${n}')">${I('mic')}${t('My turn','నా వంతు','என் முறை')}</button><button class="primary" onclick="advance()">${t('Next','తర్వాత','அடுத்து')}${I('next')}</button></div>
+ <small role="status" id="status">${token?t('Tap My turn to record and save.','రికార్డ్ చేయడానికి నా వంతు నొక్కండి.','பதிவு செய்ய என் முறை என்பதைத் தொடுங்கள்.'):t('Practice only • Your voice stays on this page.','సాధన మాత్రమే • మీ గొంతు ఈ పేజీలోనే ఉంటుంది.','பயிற்சி மட்டும் • இந்தப் பக்கத்தில் மட்டும் கேட்கலாம்.')}</small><div id="take"></div>`}
+ <div id="fallback"></div>
+ ${token?`<button class="plain" onclick="if(!busy)go('library')">${I('mic')} ${t('My recordings','నా రికార్డులు','என் பதிவுகள்')}</button>`:`<button class="plain" onclick="if(!busy)change('join')">${t('Create an account for saved practice','సాధనను సేవ్ చేయడానికి ఖాతా తెరవండి','பயிற்சியைச் சேமிக்க கணக்கு தொடங்குங்கள்')}</button>`}
+ </section></div>`
+ if(!started)el('hello').textContent=t('Hi, ','హాయ్, ','வணக்கம், ')+person+'!'
+}
+function advance(){if(busy)return;move(state.d,(state.c+1)%4,state.c===3)}
+async function move(d,c,complete=false){
+ if(busy)return
+ busy=true;silence();const old=state.d
+ const next={d,c,done:[...new Set([...state.done,...(complete?[old]:[])])]}
+ if(complete){next.d=Array.from({length:49},(_,i)=>(old+1+i)%49).find(i=>!next.done.includes(i))??((old+1)%49)}
+ try{let result=token?await api('save',next):next;state={...next,done:result.done};started=true;praise=false;go("home");if(cloud||window.speechSynthesis)say(scriptFor(current(),false))}
+ catch{msg(t('Progress not saved. Check connection and retry.','ప్రగతి సేవ్ కాలేదు. మళ్ళీ ప్రయత్నించండి.','சேமிக்கவில்லை. இணைப்பைச் சரிபார்க்கவும்.'))}finally{busy=false}
+}
+let requestNo=0
+function tile(n,full){
+ const [base,time]=n.split('_'),d=Number(base.split('-')[0])
+ const date=time?new Date(+time).toLocaleString(lang+'-IN',{dateStyle:'medium',timeStyle:'short'}):t('Earlier recording','పాత రికార్డింగ్','முந்தைய பதிவு')
+ const title=base==='free'?t('Free practice','సొంత సాధన','தனிப் பயிற்சி'):card(base)
+ return '<section style="padding:16px 0;border-top:1px solid #dce5de">'+(full?'<b>'+title+'</b><br>':'')+'<small>'+date+'</small><div class="row wrap" style="margin:10px 0;justify-content:center"><button class="primary" onclick="play(&quot;'+n+'&quot;,this)">▶ '+t('Play','వినండి','கேளுங்கள்')+'</button><button onclick="removeTake(&quot;'+n+'&quot;)">'+t('Delete','తొలగించు','நீக்கு')+'</button></div></section>'
+}
+async function loadHistory(n){
+ const id=++requestNo,s=serial,target=el(n?'take':'list')
+ try{
+ const a=await api(n?'list?n='+n:'list')
+ if(id!==requestNo||s!==serial)return
+ a.sort((x,y)=>Number(y.split('_')[1]||0)-Number(x.split('_')[1]||0))
+ target.innerHTML=a.length?'<h3>'+t('Saved recordings','సేవ్ చేసిన రికార్డులు','சேமித்த பதிவுகள்')+' ('+a.length+')</h3>'+a.map(x=>tile(x,!n)).join(''):n?'':t('Your recordings will appear here.','మీ రికార్డులు ఇక్కడ కనిపిస్తాయి.','உங்கள் பதிவுகள் இங்கே தோன்றும்.')
+ }catch{if(s===serial&&id===requestNo)target.textContent=t('Could not load recordings. Reopen to retry.','రికార్డులు కనిపించలేదు. మళ్ళీ తెరవండి.','பதிவுகளைத் திறக்க முடியவில்லை. மீண்டும் திறக்கவும்.')}
+}
+async function play(n,btn){
+ if(busy)return;const s=serial;window.speechSynthesis?.cancel()
+ try{const blob=await api('clip?n='+n);if(s!==serial||busy)return;document.querySelectorAll('audio').forEach(a=>{a.pause();a.remove()});if(audioURL)URL.revokeObjectURL(audioURL);const a=new Audio(audioURL=URL.createObjectURL(blob));a.controls=true;btn.parentElement.after(a);await a.play()}catch{msg(t('Press play or retry.','ప్లే నొక్కండి లేదా మళ్ళీ ప్రయత్నించండి.','மீண்டும் முயற்சி செய்க.'))}
+}
+async function removeTake(n){
+ if(busy||!confirm(t('Delete this recording?','ఈ రికార్డును తొలగించాలా?','இந்தப் பதிவை நீக்கவா?')))return
+ busy=true;try{await api('remove?n='+n);render()}catch{msg(t('Could not delete','తొలగించలేకపోయాము','நீக்க முடியவில்லை'))}finally{busy=false}
+}
+function library(){
+ app.innerHTML='<div class="course"><button class="plain" onclick="if(!busy)go(&quot;home&quot;)">‹ '+t('Talk to Mittu','మిట్టుతో మాట్లాడండి','மிட்டுவுடன் பேசுங்கள்')+'</button><h2 class="section">'+t('My recordings','నా రికార్డులు','என் பதிவுகள்')+'</h2><section class="panel pad center"><button class="mic" id="mic" onclick="record(&quot;free&quot;)">'+I('mic')+t('Record my voice','నా గొంతు రికార్డ్ చేయండి','என் குரலைப் பதிவு செய்')+'</button><small id="status" role="status">'+t('Speak for up to 60 seconds. Each recording is saved separately.','ఒక నిమిషం వరకు మాట్లాడండి. ప్రతి రికార్డింగ్ విడిగా సేవ్ అవుతుంది.','ஒரு நிமிடம் வரை பேசலாம். ஒவ்வொரு பதிவும் தனியாகச் சேமிக்கப்படும்.')+'</small><div id="list">…</div></section></div>'
+ return loadHistory()
+}
+async function record(n){
+ if(rec?.state==='recording'){rec.stop();return}
+ if(busy)return
+ busy=true;silence()
+ const mic=el('mic'),status=el('status'),reset=()=>{busy=false;mic.className='mic';mic.innerHTML=I('mic')+(n==='free'?t('Record my voice','నా గొంతు రికార్డ్ చేయండి','என் குரலைப் பதிவு செய்'):t('My turn','నా వంతు','என் முறை'));rec=null}
+ let stream
+ try{
+ status.textContent=t('Allow microphone access','మైక్ అనుమతి ఇవ్వండి','மைக்ரோஃபோனை அனுமதிக்கவும்')
+ stream=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(stream,{audioBitsPerSecond:48000});let parts=[],time=n==='free'?60:20
+ rec.ondataavailable=e=>parts.push(e.data)
+ rec.onstop=async()=>{clearInterval(interval);app.className='';stream.getTracks().forEach(x=>x.stop());mic.innerHTML='…';status.textContent=t('Saving…','సేవ్ అవుతోంది…','சேமிக்கிறது…')
+ const blob=new Blob(parts,{type:rec.mimeType||parts[0]?.type})
+ try{if(!blob.size)throw Error();if(token){await api('record?n='+n,blob);status.textContent=t('Saved ✓','సేవ్ అయింది ✓','சேமிக்கப்பட்டது ✓');if(n==='free')loadHistory(null)}
+ else status.textContent=t('Listen now • This clip is temporary','ఇప్పుడు వినండి • ఈ రికార్డింగ్ తాత్కాలికం','இப்போது கேளுங்கள் • தற்காலிகப் பதிவு')
+ if(n!=='free'){
+ if(audioURL)URL.revokeObjectURL(audioURL)
+ const player=new Audio(audioURL=URL.createObjectURL(blob));player.controls=true;player.onplay=()=>{spoken++;abortVoice?.abort();cloudAudio?.pause();window.speechSynthesis?.cancel();app.className=''}
+ el('take').replaceChildren(player)
+ praise=true;el('caption').textContent=t('Great effort!','చాలా బాగా ప్రయత్నించారు!','நல்ல முயற்சி!')
+ const words=['బలే! మీరు ప్రయత్నించడం చాలా బాగుంది.','చాలా మంచి ప్రయత్నం! ఇలాగే సాధన చేద్దాం.','శభాష్! మనం ఇంకొక మాట నేర్చుకుందామా?','బాగుంది! నెమ్మదిగా నేర్చుకుంటే చాలు.']
+ say([[lang,t('Well done for trying! Keep practising.',words[state.c],'நல்ல முயற்சி! தொடர்ந்து பயிற்சி செய்யுங்கள்.')]])
+ if(cloud){
+ const check=document.createElement('button')
+ check.textContent=t('Check my words','నా మాటలు చూడండి','என் சொற்களைச் சரிபார்')
+ const notice=document.createElement('small')
+ notice.textContent=t('Checking sends this clip to Sarvam AI.','తనిఖీ కోసం ఈ ఆడియో సరవం ఏఐకి వెళ్తుంది.','சரிபார்க்க இந்தப் பதிவு சர்வம் ஏஐக்கு அனுப்பப்படும்.')
+ el('take').append(notice,check)
+ check.onclick=async()=>{
+  if(busy)return
+  const s=serial
+  silence();check.disabled=true;check.textContent='…'
+  try{
+   const {text}=await api('listen',blob)
+   if(s!==serial||!check.isConnected)return
+   const normalize=x=>x.normalize('NFC').toLowerCase().replace(/[\p{P}\p{S}\s]/gu,'')
+   const match=[card(n),rows[state.d][3+2*state.c],tamil[state.d][state.c]].some(x=>normalize(x)===normalize(text))
+   notice.textContent=t('I heard: ','నాకు వినిపించింది: ','நான் கேட்டது: ')+text
+   const feedback=match?t('That matches!','అదే మాట! బాగుంది!','சரியாகப் பொருந்துகிறது!'):t('Let’s try once more.','మళ్ళీ ప్రయత్నిద్దాం.','மீண்டும் முயற்சி செய்வோம்.')
+   check.textContent=feedback
+   say([[lang,feedback],['en',card(n)]])
+  }catch{check.disabled=false;check.textContent=t('Try again','మళ్ళీ ప్రయత్నించండి','மீண்டும் முயற்சி செய்க')}
+ }
+ }
+ }}
+ catch{status.textContent=t('Not saved. Download your voice.','సేవ్ కాలేదు. డౌన్‌లోడ్ చేయండి.','சேமிக்கவில்லை. பதிவிறக்குங்கள்.');let a=document.createElement('a');a.download='practice-'+n;a.href=URL.createObjectURL(blob);a.textContent=' ↓';status.append(a)}
+ finally{reset()}}
+ rec.start();app.className='hearing';mic.className='mic live';mic.innerHTML='■ '+t('Stop','ఆపండి','நிறுத்து');status.textContent=time+' s'
+ const interval=setInterval(()=>{status.textContent=--time+' s';if(!time&&rec.state==='recording')rec.stop()},1000)
+ }catch{stream?.getTracks().forEach(x=>x.stop());reset();status.textContent=t('Allow the microphone in browser settings and retry.','బ్రౌజర్ సెట్టింగ్స్‌లో మైక్ అనుమతి ఇచ్చి మళ్ళీ ప్రయత్నించండి.','உலாவியில் மைக்ரோஃபோனை அனுமதித்து மீண்டும் முயலுங்கள்.')}
+}
+render()
+</script></html>
