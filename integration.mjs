@@ -32,3 +32,17 @@ await redis.put('audio/test/0-1',Buffer.from('audio'),{httpMetadata:{contentType
 assert.equal((await redis.get('audio/test/0-1')).body.toString(),'audio')
 assert.equal((await redis.list({prefix:'audio/test/'})).objects[0].key,'audio/test/0-1')
 console.log('Mocked trilingual voice, limits and Redis audio checks passed')
+const recording=new Blob([new Uint8Array(6400)],{type:'audio/wav'})
+let models=[]
+global.fetch=async(url,{body})=>{
+ models.push(body.get('model'))
+ assert.equal(body.get('file').name,'turn.wav')
+ return models.length===1?Response.json({message:'unsupported model'},{status:422}):Response.json({transcript:' Hello '})
+}
+assert.equal((await (await post('listen',recording)).json()).text,'Hello')
+assert.deepEqual(models,['saaras:v4','saaras:v3'])
+for(const [status,expected] of [[401,'access'],[402,'access'],[429,'limit'],[500,'service'],[415,'input']]){
+ global.fetch=async()=>new Response('',{status})
+ assert.equal((await (await post('listen',recording)).json()).error,expected)
+}
+console.log('Backup recognition and provider error mapping passed')

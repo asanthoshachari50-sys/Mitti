@@ -15,7 +15,7 @@ let {token,state}=await post('join','',a)
 await post('join','',a,409)
 await post('login','',{...a,password:'aaaaaa'},401)
 const doc=fs.readFileSync('public/index.html','utf8')
-let elements={},context=vm.createContext({clearInterval,window:{},document:{documentElement:{},getElementById:id=>elements[id]??={querySelector:()=>({})}},scrollTo(){},post,session:token,initial:state})
+let elements={},context=vm.createContext({Blob,clearInterval,window:{},document:{documentElement:{},getElementById:id=>elements[id]??={querySelector:()=>({})}},scrollTo(){},post,session:token,initial:state})
 const run=s=>vm.runInContext(s,context)
 run(doc.split('<script>')[1].split('</script>')[0])
 run("token=session;state=initial;api=(path,x)=>post(path,token,x);screen='home';tutor();const realPrompt=promptWord;promptWord=()=>{}")
@@ -46,35 +46,33 @@ await post('remove?n='+first,again)
 assert.deepEqual(await post('list',token),[second,free])
 await post('clip?n='+first,token,{},404)
 }
-run("screen='home';language()")
+run("screen='home';render()")
 }
 assert.equal(run('state.done.length'),49)
 await post('logout',token)
 await post('list',token,{},401)
 console.log('Passed 49 days, 196 cards, isolation, authentication, audio storage, logout')
-run("token='';lang='en';person='Ravi';state={d:0,c:0,done:[]};screen='home';tutor()")
+run("token='';person='Ravi';state={d:0,c:0,done:[]};screen='home';tutor()")
 assert.equal(elements.english.textContent,'Hello')
 const lines=[]
 context.window.speechSynthesis={cancel(){},getVoices(){return [{lang:'te-IN'},{lang:'en-IN'}]},speak(u){lines.push([u.lang,u.text]);u.onstart();u.onend()}}
 context.SpeechSynthesisUtterance=class{constructor(text){this.text=text}}
-run("lang='te';say(scriptFor(current(),true))")
+run("say(scriptFor(current(),true))")
 assert.equal(lines.filter(x=>x[1]==='Hello').length,2)
 assert.ok(lines.some(x=>x[0]==='te-IN'&&x[1].includes('నమస్కారం')))
 assert.ok(lines.some(x=>x[0]==='te-IN'&&x[1].includes('అనండి')))
 
 console.log('Guest greeting and simulated English/Telugu speech sequence passed')
-context.window.speechSynthesis.getVoices=()=>['en','ta','te'].map(l=>({lang:l+'-IN'}))
-for(const l of ['ta','en','te']){
- run("language('"+l+"')")
- for(let d=0;d<49;d++)for(let c=0;c<4;c++){
-  lines.length=0
-  run('state.d='+d+';state.c='+c+';say(scriptFor(current(),false))')
-  assert.ok(lines.every(([code,text])=>text&&!text.includes('undefined')&&[l+'-IN','en-IN'].includes(code)))
-  assert.equal(lines.filter(x=>x[1]===run('card(current())')).length,2)
-  if(l!=='en')assert.ok(lines.some(x=>x[0]===l+'-IN'&&x[1].includes(run('card(current(),true)'))))
- }
+assert.ok(!elements.tools.innerHTML.includes('<select'))
+for(let d=0;d<49;d++)for(let c=0;c<4;c++){
+ lines.length=0
+ run('state.d='+d+';state.c='+c+';say(scriptFor(current(),false))')
+ assert.ok(lines.every(([code,text])=>text&&!text.includes('undefined')&&['en-IN','te-IN'].includes(code)))
+ assert.equal(lines.filter(x=>x[1]===run('card(current())')).length,2)
+ assert.ok(lines.some(x=>x[0]==='te-IN'&&x[1].includes(run('card(current(),true)'))))
+ assert.ok(!/[ఀ-౿]/.test(elements.caption.textContent))
 }
-console.log('All 588 guided practice sequences passed with simulated speech')
+console.log('196 bilingual prompts with English interface passed')
 assert.equal(run('detector()(3000,0)'),'quiet')
 run('var sample=detector()')
 for(const [ms,power,outcome] of [[2890,.06,'wait'],[2970,.07,'wait'],[3040,.06,'talking'],[4850,.08,'talking'],[5700,0,'talking'],[5920,0,'answer']]){
@@ -98,7 +96,7 @@ Object.assign(context,{
  clearInterval(){interval=null},
  setTimeout(fn){fn()}
 })
-run("promptWord=realPrompt;state={d:0,c:0,done:[]};lang='en';intro=true;screen='home';tutor()")
+run("promptWord=realPrompt;state={d:0,c:0,done:[]};intro=true;screen='home';tutor()")
 await run('beginTalk()')
 const tick=(ms,v=0)=>{volume=v;for(let i=0;i<ms;i+=35){clock+=35;interval?.()}}
 assert.equal(track.enabled,true)
@@ -128,7 +126,7 @@ assert.equal(run("compareReply('0-0','HELLO!').kind"),'match')
 assert.equal(run("compareReply('0-0','...').kind"),'empty')
 assert.equal(run("compareReply('2-3','My name is Priya').kind"),'match')
 assert.equal(run("compareReply('0-0','pause').kind"),'pause')
-run("cloud=true;checkVoice=true;lang='te';state={d:0,c:0,done:[]};active=true;window.last=[];say=(lines,done)=>{window.last=lines;done?.()};listen=()=>{};api=async()=>({text:'Yellow'})")
+run("cloud=true;checkVoice=true;state={d:0,c:0,done:[]};active=true;window.last=[];say=(lines,done)=>{window.last=lines;done?.()};listen=()=>{};api=async()=>({text:'Yellow'})")
 for(let attempts=0;attempts<3;attempts++){
  await run("respond(turn,false,{})")
  assert.equal(run('current()'),'0-0')
@@ -146,3 +144,16 @@ await run("api=async()=>{throw Error('offline')};respond(turn,false,{})")
 assert.equal(run('active'),false)
 assert.equal(run('current()'),'0-1')
 console.log('All targets, command collisions, repeated incorrect replies, Telugu coaching and failed recognition passed')
+const sampleClip=run("wav(Float32Array.from({length:48000},(_,i)=>.03*Math.sin(i*2*Math.PI*440/48000)),48000)")
+const bytes=Buffer.from(await sampleClip.arrayBuffer())
+assert.equal(bytes.toString('ascii',0,4),'RIFF')
+assert.equal(bytes.readUInt32LE(24),16000)
+assert.equal(bytes.readUInt16LE(22),1)
+assert.equal(bytes.readUInt16LE(34),16)
+assert.equal(bytes.length,32044)
+assert.equal(run('wav(new Float32Array(16000),16000)'),null)
+run("uncertain(turn,'limit')")
+assert.match(elements.feedback.textContent,/limit/)
+assert.equal(elements.unchecked.hidden,false)
+assert.equal(run('current()'),'0-1')
+console.log('PCM conversion, silence rejection and English error feedback passed')
