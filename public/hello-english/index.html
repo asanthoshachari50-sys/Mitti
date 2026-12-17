@@ -1,0 +1,70 @@
+<!doctype html><html lang="te"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hello, English! • Listen</title><style>
+body{margin:auto;padding:12px;max-width:490px;background:#fff9e8;color:#073f40;font:19px system-ui;text-align:center}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font:bold 25px Georgia;padding:7px 0 14px}button{cursor:pointer;border:none;background:#ffdf83;color:#073f40;font:bold 30px system-ui;border-radius:18px;min-height:57px;min-width:58px;touch-action:manipulation}button:active{transform:scale(.95)}#photo{position:relative;display:block;width:100%;padding:0;overflow:hidden}img{display:block;width:100%}#symbol{position:absolute;left:10px;bottom:10px;background:white;border-radius:50%;font-size:42px;padding:6px}#play{background:#006155;color:white;flex:1}nav{margin:12px auto}#grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}#grid button{min-width:0;font-size:24px;background:#f2e8cf}#grid .active{background:#ffcd4a;outline:3px solid #006155}progress{width:100%;accent-color:#008779}p{margin:7px auto;font-weight:600;padding:5px;border-radius:12px}section{min-height:94px}.on{background:#cdeee1}footer{margin-top:18px}small{font:16px system-ui}button:disabled{opacity:.4}
+section button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:1px solid #d9e2d7;font:600 18px/1.3 system-ui;margin:7px auto;padding:10px 12px}section button:before{content:'🔊';font-size:21px}section button.on{background:#cbefdf;border-color:#168368}#grid{margin-top:13px}button#slow{background:#fff6d5;border:1px solid #e9ca72}button#slow[aria-pressed=true]{background:#a3eacb}header small{font:bold 16px system-ui}nav{margin:10px auto 4px}progress{height:8px;display:block;margin:8px auto 12px}#weeks{display:flex;gap:6px}#weeks button{min-width:0;min-height:48px;flex:1;font-size:22px;background:#f1e7ce}#weeks .active{background:#ffcf54}#grid button{font-size:26px;min-height:52px}#weeks{margin-top:15px}#symbol{font-size:32px}#photo:after{content:'↻';position:absolute;bottom:10px;right:12px;background:#073f40;color:white;border-radius:50%;width:44px;line-height:44px}audio{width:100%;margin-top:10px}#msg{font-size:14px;color:#a33226}footer{margin-top:10px}button{touch-action:manipulation}#grid button.active{background:#ffda75}
+</style><header>Hello, English! <small id=count></small></header>
+<button id=photo aria-label="మళ్లీ విను"><img id=art alt=""><span id=symbol></span></button>
+<nav><button id=prev aria-label="ముందు">←</button><button id=play aria-label="విను">▶</button><button id=slow aria-label="నెమ్మదిగా వినండి" aria-pressed=false>🐢</button><button id=next aria-label="తరువాత">→</button></nav>
+<progress id=bar value=0 max=1></progress><div id=msg role=status></div><section lang=en><button id=a></button><button id=b></button></section>
+<div id=grid></div><footer><small>బొమ్మను నొక్కి వినండి</small><small>🔊 English</small></footer><audio id=sound controls preload=metadata></audio><audio id=phrase></audio>
+<script>const data=[];</script>
+<script src="lessons/lesson-01.js"></script>
+<script src="lessons/lesson-02.js"></script>
+<script src="lessons/lesson-03.js"></script>
+<script src="lessons/lesson-04.js"></script>
+<script src="lessons/lesson-05.js"></script>
+<script src="lessons/lesson-06.js"></script>
+<script src="lessons/lesson-07.js"></script>
+<script src="lessons/lesson-08.js"></script>
+<script src="lessons/lesson-09.js"></script>
+<script src="lessons/lesson-10.js"></script>
+<script src="lessons/lesson-11.js"></script>
+<script src="lessons/lesson-12.js"></script>
+<script src="lessons/lesson-13.js"></script>
+<script src="lessons/lesson-14.js"></script>
+<script src="lessons/lesson-15.js"></script>
+<script src="lessons/lesson-16.js"></script>
+<script src="lessons/lesson-17.js"></script>
+<script src="lessons/lesson-18.js"></script>
+<script src="lessons/lesson-19.js"></script>
+<script src="lessons/lesson-20.js"></script>
+<script src="lessons/lesson-21.js"></script>
+<script src="lessons/lesson-22.js"></script>
+<script src="lessons/lesson-23.js"></script>
+<script src="lessons/lesson-24.js"></script>
+<script src="lessons/lesson-25.js"></script>
+<script src="lessons/lesson-26.js"></script>
+<script src="lessons/lesson-27.js"></script>
+<script src="lessons/lesson-28.js"></script>
+<script src="lessons/lesson-29.js"></script>
+<script src="lessons/lesson-30.js"></script>
+<script src="lessons/lesson-31.js"></script>
+<script src="lessons/lesson-32.js"></script>
+<script src="lessons/lesson-33.js"></script>
+<script src="lessons/lesson-34.js"></script>
+<script src="lessons/lesson-35.js"></script>
+<script src="lessons/lesson-36.js"></script>
+<script src="illustrations.js"></script>
+<script>
+const $=x=>document.getElementById(x),s=$('sound'),p=$('phrase');
+let i=0,speed=1,solo=-1;
+data.forEach(([icon,a],n)=>{let k=document.createElement('button');k.textContent=icon;k.setAttribute('aria-label',a);k.onclick=()=>{load(n,true);window.scrollTo(0,0)};$('grid').append(k)})
+function hi(n){$('a').classList.toggle('on',n===0);$('b').classList.toggle('on',n===1)}
+function begin(t){$('msg').textContent='';t.preservesPitch=true;t.playbackRate=speed;t.play().catch(e=>{if(e.name!=='AbortError')$('msg').textContent='Open in Chrome and tap ▶'})}
+function start(){p.pause();solo=-1;begin(s)}
+function load(n,go){
+ if(n<0||n>=data.length)return;
+ p.pause();s.pause();solo=-1;i=n;let [icon,a,b,url]=data[i];s.src=url;s.load();$('art').src=pics[Math.floor(i/6)];$('symbol').textContent=icon;$('a').textContent=a;$('b').textContent=b;$('count').textContent=(i+1)+' / 36';$('prev').disabled=i===0;$('next').disabled=i===35;
+ Array.from($('grid').children).forEach((e,j)=>e.className=i===j?'active':'');hi(-1);$('bar').value=0;if(go)start()
+}
+function line(n){s.pause();p.pause();solo=n;p.src=data[i][5][n];hi(n);begin(p)}
+$('a').onclick=()=>line(0);$('b').onclick=()=>line(1);
+$('play').onclick=()=>s.paused?start():s.pause();$('prev').onclick=()=>load(i-1,true);$('next').onclick=()=>load(i+1,true);
+$('photo').onclick=()=>{s.currentTime=0;start()};
+$('slow').onclick=()=>{speed=speed===1?0.83:1;$('slow').setAttribute('aria-pressed',String(speed<1));s.playbackRate=p.playbackRate=speed;if(s.paused&&p.paused){if(solo>=0)line(solo);else start()}};
+s.onplay=()=>{p.pause();solo=-1;$('play').textContent='Ⅱ';s.playbackRate=speed};
+s.onpause=()=>{$('play').textContent='▶'};
+p.onended=()=>hi(-1);
+s.ontimeupdate=()=>{let t=s.currentTime,[x,y,z,u,v]=data[i][4];$('bar').value=t/s.duration||0;if(solo<0)hi(t<x?-1:t<y?0:t<z?1:t<u?-1:t<v?0:1)};
+s.onended=()=>{hi(-1);$('play').textContent='▶'};
+load(0,false)
+</script></html>
